@@ -167,7 +167,7 @@
     "pattern": "Shrine.*\\.iso",
     "url": "https://github.com/minexew/Shrine/releases",
     "reason": "Historical releases have no publisher SHA256 digest. Preserve existing ISO.",
-    "path": "Legacy/Installers/Other/Shrine"
+    "path": "Installers/Other/Shrine"
   },
   {
     "id": "archlinux",
@@ -247,7 +247,7 @@
     "kind": "manual",
     "url": "https://vault.centos.org/",
     "reason": "Historical end-of-life CentOS 7; retain as legacy, choose successor separately.",
-    "path": "Legacy/Installers/Linux/CentOS-7"
+    "path": "Installers/Linux/CentOS-7"
   },
   {
     "id": "tails",
@@ -383,14 +383,14 @@
     "kind": "manual",
     "url": "https://templeos.org/",
     "reason": "Historical final release; preserve distro and supplemental media.",
-    "path": "Legacy/Installers/Other/TempleOS"
+    "path": "Installers/Other/TempleOS"
   },
   {
     "id": "falconfour",
     "kind": "manual",
     "url": "https://falconfour.com/",
     "reason": "Historical recovery collection; no supported automatic update source.",
-    "path": "Legacy/Recovery/FalconFour"
+    "path": "Recovery/FalconFour"
   },
   {
     "id": "ubuntu-gamepack",

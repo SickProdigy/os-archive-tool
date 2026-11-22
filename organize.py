@@ -5,15 +5,15 @@ from pathlib import Path
 import re
 import time
 
-from archive import BASE, atomic_json, lock, natural, safe_child
+from archive import BASE, atomic_json, digest_file, lock, safe_child, versioned_path
 
 
 BUNDLES = {
     'Ventoy2Disk': 'Tools/Ventoy/Windows/Ventoy2Disk',
     'Windows/Vmware': 'Virtual-Machines/Windows/VMware',
-    'Windows/Win7HPx64': 'Legacy/Installers/Windows/Windows7',
-    'Windows/xpSp3': 'Legacy/Installers/Windows/XP-SP3',
-    'Windows/Microsoft_Windows_10_Enterprise_Version_21H2_X64-CYGiSO': 'Legacy/Installers/Windows/Windows10-Enterprise-21H2',
+    'Windows/Win7HPx64': 'Installers/Windows/Windows7',
+    'Windows/xpSp3': 'Installers/Windows/XP-SP3',
+    'Windows/Microsoft_Windows_10_Enterprise_Version_21H2_X64-CYGiSO': 'Installers/Windows/Windows10-Enterprise-21H2',
     'Unix/macOS/Vmware': 'Virtual-Machines/macOS/VMware',
     'Unix/macOS/unlocker-macos-master-forVMware-unlocker': 'Tools/macOS/VMware-Unlocker',
 }
@@ -33,13 +33,13 @@ def classify(relative, catalog):
         (r'imager-.*\.exe', 'Tools/RaspberryPi/Imager'),
         (r'clonezilla-live-\d+-[a-z]+-amd64.iso', 'Recovery/Clonezilla/alternative-amd64-iso'),
         (r'retropie.*-(rpi[^.]+)\.img\.gz', lambda m: 'ARM/RetroPie/' + m[1]),
-        (r'alpine-rpi-.*-(armhf|armv7|aarch64)\.tar\.gz', lambda m: 'Legacy/ARM/Alpine/RPi-' + m[1] + '-tar'),
+        (r'alpine-rpi-.*-(armhf|armv7|aarch64)\.tar\.gz', lambda m: 'ARM/Alpine/RPi-' + m[1] + '-tar'),
         (r'ubuntu-.*preinstalled-server-armhf\+raspi.img.xz', 'ARM/Ubuntu/raspi-armhf'),
-        (r'ubuntu-16\..*(i386|amd64)\.iso', lambda m: 'Legacy/Installers/Linux/Ubuntu/16.04-' + m[1]),
+        (r'ubuntu-16\..*(i386|amd64)\.iso', lambda m: 'Installers/Linux/Ubuntu/16.04-' + m[1]),
         (r'ubuntu-[0-9.]+-server-amd64.iso', 'Installers/Linux/Ubuntu/amd64-server'),
         (r'ubuntu_game_pack.*', 'Installers/Linux/Ubuntu-GamePack'),
-        (r'debian-.*netinst-(cd-usb|basic-ethernet-only|with-non-free-firmware).iso', lambda m: 'Legacy/Installers/Linux/Debian/custom-' + m[1]),
-        (r'.*debian-firmware.zip', 'Legacy/Installers/Linux/Debian/firmware'),
+        (r'debian-.*netinst-(cd-usb|basic-ethernet-only|with-non-free-firmware).iso', lambda m: 'Installers/Linux/Debian/custom-' + m[1]),
+        (r'.*debian-firmware.zip', 'Installers/Linux/Debian/firmware'),
         (r'archlinux-bootstrap.*', 'Installers/Linux/Arch/bootstrap-x86_64'),
         (r'archlinux-[0-9.]+-x86_64.iso', 'Installers/Linux/Arch/x86_64'),
         (r'fedora-workstation-live-x86_64-.*.iso', 'Installers/Linux/Fedora/Workstation-x86_64'),
@@ -49,20 +49,20 @@ def classify(relative, catalog):
         (r'elementaryos.*', 'Installers/Linux/elementaryOS'),
         (r'caine.*', 'Recovery/CAINE'),
         (r'rhel-.*', 'Installers/Linux/RHEL'),
-        (r'centos-7.*', 'Legacy/Installers/Linux/CentOS-7'),
+        (r'centos-7.*', 'Installers/Linux/CentOS-7'),
         (r'slax.*', 'Installers/Linux/Slax'),
         (r'slitaz-rolling-core64.iso', 'Installers/Linux/SliTaz/core64'),
         (r'slitaz-rolling.iso', 'Installers/Linux/SliTaz/standard'),
-        (r'slitaz.*', 'Legacy/Tools/SliTaz'),
-        (r'tails-amd64-.*-for-vm.iso', 'Legacy/Installers/Linux/Tails/VM-ISO'),
+        (r'slitaz.*', 'Tools/SliTaz'),
+        (r'tails-amd64-.*-for-vm.iso', 'Installers/Linux/Tails/VM-ISO'),
         (r'tails-amd64-[0-9.]+.iso', 'Installers/Linux/Tails/amd64-iso'),
         (r'tails-signing.key', 'Tools/Signing-Keys/Tails'),
         (r'freebsd-.*qcow2-vmware.xz', 'Virtual-Machines/BSD/FreeBSD/VMware-amd64'),
         (r'freebsd-.*disc1.iso.xz', 'Installers/BSD/FreeBSD/amd64-disc1-xz'),
-        (r'(?:big sur|macos).*', 'Legacy/Installers/macOS'),
+        (r'(?:big sur|macos).*', 'Installers/macOS'),
         (r'unlocker-macos-master.zip', 'Tools/macOS/VMware-Unlocker-Source'),
         (r'windows-11.iso', 'Installers/Windows/Windows11'),
-        (r'windows 98.*', 'Legacy/Installers/Windows/Windows98-SE'),
+        (r'windows 98.*', 'Installers/Windows/Windows98-SE'),
         (r'freedos.*', 'Installers/DOS/FreeDOS/LiveCD'),
         (r'(?:mediacreationtool|windows11installationassistant|windowspchealthcheck).*', 'Tools/Windows/Installer-Utilities'),
         (r'hiveos.*', 'Installers/Linux/HiveOS'),
@@ -71,14 +71,14 @@ def classify(relative, catalog):
         (r'libreelec-rpi4.*', 'ARM/LibreELEC/RPi4'),
         (r'medicat.*', 'Recovery/MediCat'),
         (r'memtest86.*', 'Tools/MemTest86/ISO'),
-        (r'openwrt-lede.*', 'Legacy/Installers/Linux/OpenWrt-LEDE/x86-64-bios-squashfs'),
+        (r'openwrt-lede.*', 'Installers/Linux/OpenWrt-LEDE/x86-64-bios-squashfs'),
         (r'steamdeck-recovery.*', 'Recovery/SteamDeck/recovery'),
         (r'steamdeck-repair.*', 'Recovery/SteamDeck/repair'),
         (r'hirenbootcd.*', 'Recovery/HirensBootCD/amd64'),
-        (r'falconfour.*', 'Legacy/Recovery/FalconFour'),
-        (r'zealos-\d.*', 'Legacy/Installers/Other/ZealOS'),
-        (r'(?:temple-os_distro.iso|tos_supplementaliso.zip)', 'Legacy/Installers/Other/TempleOS'),
-        (r'(?:make_tosz|tosz|tosz.cpp|qemu.zip)', 'Legacy/Tools/TempleOS'),
+        (r'falconfour.*', 'Recovery/FalconFour'),
+        (r'zealos-\d.*', 'Installers/Other/ZealOS'),
+        (r'(?:temple-os_distro.iso|tos_supplementaliso.zip)', 'Installers/Other/TempleOS'),
+        (r'(?:make_tosz|tosz|tosz.cpp|qemu.zip)', 'Tools/TempleOS'),
     ]
     for pattern, target in rules:
         match = re.fullmatch(pattern, name, re.I)
@@ -114,7 +114,7 @@ def plan(root, catalog):
         source = safe_child(root, 'Current/' + item['id'])
         if source.exists():
             moves.append({'source': source.relative_to(root).as_posix(), 'destination': item['path']})
-            managed[item['path']] = True
+            managed[item['path']] = source
     candidates = {}
     for path in sorted(root.rglob('*')):
         relative = path.relative_to(root)
@@ -129,14 +129,27 @@ def plan(root, catalog):
         target = classify(relative, catalog)
         candidates.setdefault(target, []).append(path)
     for folder, files in candidates.items():
-        latest = max(files, key=lambda p: natural(p.name))
         for path in files:
-            target = folder
-            if (not folder.startswith('Legacy/') and folder != 'Tools/Windows/Installer-Utilities'
-                    and (folder in managed or path != latest)):
-                # Only group versions within an exact target; special editions have separate paths.
-                target = 'Legacy/' + folder
-            moves.append({'source': path.relative_to(root).as_posix(), 'destination': target + '/' + path.name})
+            dest = safe_child(root, folder + '/' + path.name)
+            if folder in managed and (managed[folder] / path.name).exists():
+                dest = versioned_path(dest.parent, path.name, digest_file(path, 'sha256'))
+            moves.append({'source': path.relative_to(root).as_posix(), 'destination': dest.relative_to(root).as_posix()})
+    validate(root, moves)
+    return moves
+
+
+def merge_legacy_plan(root):
+    moves = []
+    legacy = safe_child(root, 'Legacy')
+    if legacy.exists():
+        for source in sorted(legacy.rglob('*')):
+            if not source.is_file():
+                continue
+            dest = safe_child(root, source.relative_to(legacy))
+            if dest.exists():
+                dest = versioned_path(dest.parent, dest.name, digest_file(source, 'sha256'))
+            moves.append({'source': source.relative_to(root).as_posix(),
+                          'destination': dest.relative_to(root).as_posix()})
     validate(root, moves)
     return moves
 
@@ -203,7 +216,7 @@ def apply(root, moves):
         raise ValueError('File count changed during migration')
     atomic_json(state / (stamp + '-verified.json'), {'files': len(after), 'bytes': sum(v['bytes'] for v in after.values()), 'moves': len(moves)})
     # Remove only empty original containers, never directories containing files.
-    for old in ['Arm', 'Linux', 'Unix', 'Windows', 'Temple-OS', 'Current']:
+    for old in ['Arm', 'Linux', 'Unix', 'Windows', 'Temple-OS', 'Current', 'Legacy']:
         path = safe_child(root, old)
         if path.exists():
             for directory in sorted((p for p in path.rglob('*') if p.is_dir()), key=lambda p: len(p.parts), reverse=True):
@@ -223,11 +236,12 @@ def main():
     parser.add_argument('--root', default=str(BASE.parent.parent / 'Operating-Systems'))
     parser.add_argument('--catalog', default=str(BASE / 'catalog.json'))
     parser.add_argument('--apply', action='store_true', help='Apply after validating the entire move plan')
+    parser.add_argument('--merge-legacy', action='store_true', help='Merge the previous age-based layout into product folders')
     args = parser.parse_args()
     root = Path(args.root).resolve(strict=True)
     catalog = json.loads(Path(args.catalog).read_text())
     with lock(root):
-        moves = plan(root, catalog)
+        moves = merge_legacy_plan(root) if args.merge_legacy else plan(root, catalog)
         if args.apply:
             print(json.dumps(apply(root, moves)))
         else:

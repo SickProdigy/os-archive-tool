@@ -214,27 +214,10 @@ def target_folder(root, item):
     return safe_child(root, item.get('path', 'Current/' + item['id']))
 
 
-def retain_old(root, item, path):
-    """Preserve superseded bytes, including fixed filenames, without overwriting history."""
-    relative = path.parent.relative_to(root.resolve())
-    folder = safe_child(root, Path('Legacy') / relative)
-    folder.mkdir(parents=True, exist_ok=True)
-    dest = safe_child(folder, path.name)
-    if dest.exists():
-        folder = safe_child(folder, digest_file(path, 'sha256')[:16])
-        folder.mkdir(parents=True, exist_ok=True)
-        dest = safe_child(folder, path.name)
-    if dest.exists():
-        # Preserve duplicate copies too; never silently discard a user's file.
-        dest = dest.with_name(dest.name + '.' + str(time.time_ns()))
-    path.rename(dest)
-
-
-def retire_superseded(root, item, keep):
-    folder = target_folder(root, item)
-    for path in folder.iterdir():
-        if path.is_file() and path.name != keep and path.suffix.lower() in {'.iso', '.img', '.xz', '.gz', '.bz2', '.zip', '.7z'}:
-            retain_old(root, item, path)
+def versioned_path(folder, name, digest):
+    """Disambiguate changed publisher bytes without moving an existing path."""
+    original = Path(name)
+    return safe_child(folder, original.stem + '-' + digest[:16] + original.suffix)
 
 
 def sync_item(root, item, resolved):
@@ -247,11 +230,17 @@ def sync_item(root, item, resolved):
     folder = target_folder(root, item)
     folder.mkdir(parents=True, exist_ok=True)
     dest = safe_child(folder, name)
+    if dest.exists() and digest_file(dest, algorithm) != expected:
+        # A fixed publisher name may now identify different media. Keep the
+        # original path untouched and publish the new bytes alongside it.
+        dest = versioned_path(folder, name, expected)
+        name = dest.name
+        if dest.exists() and digest_file(dest, algorithm) != expected:
+            raise ValueError(f'Conflicting content at {dest}; refusing overwrite')
     metadata = {'file': name, 'url': url, algorithm: expected,
                 'checked_at': dt.datetime.now(dt.timezone.utc).isoformat()}
     if dest.exists() and digest_file(dest, algorithm) == expected:
         atomic_json(folder / 'latest.json', metadata)
-        retire_superseded(root, item, name)
         return 'verified existing'
     part = dest.with_name(dest.name + '.part')
     with request(url) as response:
@@ -268,13 +257,10 @@ def sync_item(root, item, resolved):
                     total += len(chunk)
             if (size and total != size) or digest.hexdigest() != expected:
                 raise ValueError('Download length or checksum mismatch')
-            if dest.exists():
-                retain_old(root, item, dest)
             part.replace(dest)
         finally:
             part.unlink(missing_ok=True)
     atomic_json(folder / 'latest.json', metadata)
-    retire_superseded(root, item, name)
     return 'downloaded and verified'
 
 

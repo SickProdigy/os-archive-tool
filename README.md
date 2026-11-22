@@ -50,18 +50,17 @@ Operating-Systems/
   Recovery/                  Clonezilla, GParted, Hiren's, SystemRescue, etc.
   Tools/                     Ventoy, netboot.xyz, MemTest86, installer utilities
   Virtual-Machines/          Linux, BSD, Windows and macOS VM bundles
-  Legacy/                    Older versions and historical media, same categories
   .organization/             Local move journal and before/verification inventories
   update-report.json
   .os-archive-month
   .os-archive.lock
 ```
 
-Every catalog entry has an explicit `path`. New downloads go directly to its product/edition/device folder; the original `Current/<id>` layout has been migrated. The newest **locally held** copy per variant is kept outside Legacy; that alone does not establish that it is the newest upstream release. Special boards, architectures, installer types and editions stay distinct. Historical Windows/macOS media, CentOS 7 and TempleOS collections are grouped under Legacy. VM bundles, multipart archives and extracted tools retain their internal directory structure.
+Every catalog entry has an explicit `path`. All versions remain together in its product/edition/device folder. Updates never relocate existing images based on age. Historical Windows/macOS media, CentOS 7 and TempleOS live in the same Installer hierarchy as other systems. Special boards, architectures, installer types and editions stay distinct. VM bundles, multipart archives and extracted tools retain their internal directory structure. The newest locally held image is not necessarily the newest upstream release.
 
 Keep the publisher's original file format: ISOs stay raw for mounting, flashing or Ventoy; compressed `.img.xz`, `.img.gz` and `.img.bz2` images stay compressed; ZIP/7z distributions remain archives. Existing extracted tools and VM files remain extracted. The tool never extracts, recompresses or executes downloaded media.
 
-A verified update keeps one release in the target's folder and moves the previous media to `Legacy/<same path>`. Failed downloads leave the current image in place. `latest.json` identifies the latest successfully verified media and publisher hash/URL. Fixed-name updates also preserve the previous bytes; collisions in Legacy use a SHA256 subfolder, and duplicate copies receive a unique suffix rather than being overwritten or deleted. No automatic pruning is performed: Legacy continues to consume disk space.
+A verified update adds the new release alongside older ones. Existing filenames and paths remain unchanged, including when a publisher reuses a fixed filename: changed content is saved with a digest suffix (for example, `netboot.xyz-<hash>.iso`). `latest.json` points to the latest successfully verified file and its publisher URL/hash. Software pinned to an older ISO can keep using that path. No automatic movement, replacement or pruning of existing images is performed; retained versions continue to consume disk space.
 
 Downloads stream to a `.part` file in the destination directory, verify length when supplied and verify the publisher digest before publication. Failed downloads discard the partial file. Interrupted transfers restart from zero; there is no resume. A kernel lock prevents overlapping writers and releases automatically after a crash. The lock file remains present; do not delete it while a writer is running.
 
@@ -69,9 +68,9 @@ Checksums are retrieved over HTTPS. This detects corruption against the publishe
 
 ### Organization migration
 
-The original shared collection was reorganized with `python organize.py --apply`. The migration validates every resolved source/destination stays inside the archive, refuses existing destination collisions before moving anything, and uses same-filesystem renames. It records a move plan, before inventory, completed move journal and verification result in `.organization`. Post-move checks compare each original file's size and modification time at its new path, plus the total file count; they do not rehash every large image. These local inventories are excluded from the source repository.
+The original shared collection was reorganized with `python organize.py --apply`, then its age-separated Legacy files were merged into their corresponding product folders with `python organize.py --merge-legacy --apply`. New migrations keep all versions together too. The migration validates every resolved source/destination stays inside the archive, refuses existing destination collisions before moving anything, and uses same-filesystem renames. It records a move plan, before inventory, completed move journal and verification result in `.organization`. Post-move checks compare each original file's size and modification time at its new path, plus the total file count; they do not rehash every large image. These local inventories are excluded from the source repository.
 
-On a copy still using the old layout, stop any writer first and preview with `python organize.py`. Use `--apply` only after reviewing the plan; unknown files and collisions stop the migration. Running the preview on the already migrated archive returns an empty plan. If interrupted, inspect the saved plan and completed-move journal before resuming; do not blindly rerun a partial migration or overwrite destinations. Each logged move can be reversed by renaming its destination back to its source after verifying the original path is absent.
+On a copy still using the old layout, stop any writer first and preview with `python organize.py`. Use `--apply` only after reviewing the plan; unknown files and collisions stop the migration. Running the preview on the already migrated archive returns an empty plan. If interrupted, inspect the saved plan and completed-move journal before resuming; do not blindly rerun a partial migration or overwrite destinations. To preview a merge from the previous age-separated layout, use `python organize.py --merge-legacy`; add `--apply` after reviewing it. Existing destination names are preserved and colliding incoming names get a hash suffix. Each logged move can be reversed by renaming its destination back to its source after verifying the original path is absent.
 
 The moved Ventoy bundle contains sample USB-root paths in its plugin configuration. Those do not reference the old archive paths and were retained. Any external shortcuts or references outside this archive must use the new paths; `latest.json` and the catalog identify the current destinations.
 

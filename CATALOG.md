@@ -1,6 +1,6 @@
 # Catalog targets
 
-49 automatic targets and 19 manual entries. Paths are relative to `Operating-Systems`. Generated from `catalog.json`.
+49 automatic targets and 19 manual entries. Paths are relative to `Operating-Systems`. All versions remain together per target.
 
 | ID | Mode | Destination | Source or reason |
 | --- | --- | --- | --- |
@@ -27,7 +27,7 @@
 | `netboot-usb` | automatic | `Tools/netboot.xyz/USB` | [Publisher](https://github.com/netbootxyz/netboot.xyz/releases): netboot.xyz.img |
 | `zealos-bios` | automatic | `Installers/Other/ZealOS/BIOS` | [Publisher](https://github.com/Zeal-Operating-System/ZealOS/releases): ZealOS-PublicDomain-BIOS-.*\.iso |
 | `zealos-uefi` | automatic | `Installers/Other/ZealOS/UEFI` | [Publisher](https://github.com/Zeal-Operating-System/ZealOS/releases): ZealOS-BSD2-UEFI-.*\.iso |
-| `shrine` | manual | `Legacy/Installers/Other/Shrine` | [Publisher](https://github.com/minexew/Shrine/releases): Historical releases have no publisher SHA256 digest. Preserve existing ISO. |
+| `shrine` | manual | `Installers/Other/Shrine` | [Publisher](https://github.com/minexew/Shrine/releases): Historical releases have no publisher SHA256 digest. Preserve existing ISO. |
 | `archlinux` | automatic | `Installers/Linux/Arch/x86_64` | [Publisher](https://archlinux.org/releng/releases/json/): arch |
 | `kali` | automatic | `Installers/Linux/Kali/amd64-netinst` | [Publisher](https://cdimage.kali.org/current/): kali-linux-[0-9.]+-installer-netinst-amd64.iso |
 | `fedora` | automatic | `Installers/Linux/Fedora/Workstation-x86_64` | [Publisher](https://fedoraproject.org/releases.json): fedora |
@@ -38,7 +38,7 @@
 | `parrot` | automatic | `Installers/Linux/Parrot/Security-amd64` | [Publisher](https://deb.parrot.sh/parrot/iso/): Parrot-security-[0-9.]+_amd64.iso |
 | `caine` | manual | `Recovery/CAINE` | [Publisher](https://www.caine-live.net/): Needs official image/checksum discovery. |
 | `rhel` | manual | `Installers/Linux/RHEL` | [Publisher](https://access.redhat.com/downloads/): Red Hat account/subscription download. |
-| `centos7` | manual | `Legacy/Installers/Linux/CentOS-7` | [Publisher](https://vault.centos.org/): Historical end-of-life CentOS 7; retain as legacy, choose successor separately. |
+| `centos7` | manual | `Installers/Linux/CentOS-7` | [Publisher](https://vault.centos.org/): Historical end-of-life CentOS 7; retain as legacy, choose successor separately. |
 | `tails` | automatic | `Installers/Linux/Tails/amd64-iso` | [Publisher](https://tails.net/install/v2/Tails/amd64/stable/latest.json): tails |
 | `slax` | manual | `Installers/Linux/Slax` | [Publisher](https://www.slax.org/): Needs edition selection and checksum provider. |
 | `slitaz` | manual | `Installers/Linux/SliTaz` | [Publisher](https://www.slitaz.org/en/get/): Rolling and legacy variants need separate validation. |
@@ -57,8 +57,8 @@
 | `freedos` | manual | `Installers/DOS/FreeDOS` | [Publisher](https://www.freedos.org/download/): LiveCD edition; needs official checksum discovery. |
 | `windows` | manual | `Installers/Windows` | [Publisher](https://www.microsoft.com/software-download/): Windows 11/10 downloads require interactive edition/language selection and expiring URLs. Keep 98/XP/7 and existing VM archives as legacy. |
 | `macos` | manual | `Installers/macOS` | [Publisher](https://support.apple.com/102662): Obtain installers using Apple supported tools on a compatible Mac. Preserve existing DMG/ISO/VM archives. |
-| `templeos` | manual | `Legacy/Installers/Other/TempleOS` | [Publisher](https://templeos.org/): Historical final release; preserve distro and supplemental media. |
-| `falconfour` | manual | `Legacy/Recovery/FalconFour` | [Publisher](https://falconfour.com/): Historical recovery collection; no supported automatic update source. |
+| `templeos` | manual | `Installers/Other/TempleOS` | [Publisher](https://templeos.org/): Historical final release; preserve distro and supplemental media. |
+| `falconfour` | manual | `Recovery/FalconFour` | [Publisher](https://falconfour.com/): Historical recovery collection; no supported automatic update source. |
 | `ubuntu-gamepack` | manual | `Installers/Linux/Ubuntu-GamePack` | [Publisher](https://ualinux.com/en/ubuntu-gamepack): Separate derivative; not replaced by standard Ubuntu. |
 | `libreelec-rpi2` | automatic | `ARM/LibreELEC/RPi2` | [Publisher](https://releases.libreelec.tv/releases.json): LibreELEC-RPi2\.(?:arm&#124;aarch64)-[0-9.]+.img.gz |
 | `libreelec-rpi4` | automatic | `ARM/LibreELEC/RPi4` | [Publisher](https://releases.libreelec.tv/releases.json): LibreELEC-RPi4\.(?:arm&#124;aarch64)-[0-9.]+.img.gz |

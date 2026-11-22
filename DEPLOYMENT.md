@@ -14,7 +14,7 @@ This path follows the known shared `Repos` mount. Verify it with `pwd` before ru
 
 ## Launch and verify
 
-1. Read `README.md` and `CATALOG.md`, confirm archive permissions/free space and available Docker Compose access. The first complete run may download many tens of GB. The collection has been reorganized into Installers, ARM, Recovery, Tools, Virtual-Machines and Legacy. Publisher file formats are unchanged; verified updates move previous media into Legacy.
+1. Read `README.md` and `CATALOG.md`, confirm archive permissions/free space and available Docker Compose access. The first complete run may download many tens of GB. The collection has been reorganized into Installers, ARM, Recovery, Tools and Virtual-Machines. All versions remain together in each product folder; publisher file formats are unchanged and updates never move existing ISOs.
 2. Create `.env` from `.env.example` only if `.env` does not already exist. Set `PUID`/`PGID` to the archive owner's actual numeric IDs, and confirm `OS_ARCHIVE_DIR` resolves to the intended archive.
 3. Run `docker compose config --quiet`, then `docker compose build updater`.
 4. Run `docker compose run --rm updater check`. Read automatic-provider errors; manual entries are expected. Resolve any server-specific connectivity failures without bypassing checksum verification.
@@ -31,4 +31,4 @@ The updater has no web UI and needs no published ports, reverse proxy or cron en
 - `check` discovers metadata/checksums; it does not download or boot every ISO. Large media downloads and monthly background completion remain server acceptance steps.
 - Clonezilla's checksum page initially resolved successfully, then returned HTTP 403 from this workstation. Check its two targets from Debian before starting the full schedule; a continuing failure keeps the overall monthly cycle pending while other targets still update. Do not claim all sources passed or disable hash verification to hide that error.
 
-The Windows-side organization is already applied to the shared archive. Do not rerun it at launch. Local before/after inventories and move journals are in `Operating-Systems/.organization`; keep them out of Git. Rebuild the image to use the catalog path fields and new Legacy retention behavior. Unsupported historical, account-based and specialised downloads remain explicit in `CATALOG.md`.
+The Windows-side organization is already applied to the shared archive. Do not rerun it at launch. Local before/after inventories and move journals are in `Operating-Systems/.organization`; keep them out of Git. Rebuild the image to use the catalog path fields and retention behavior that preserves existing paths. Unsupported historical, account-based and specialised downloads remain explicit in `CATALOG.md`.

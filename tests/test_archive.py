@@ -55,7 +55,7 @@ class ArchiveTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 archive.safe_child(Path(temp), '../elsewhere')
 
-    def test_new_layout_archives_old_only_after_verified_download(self):
+    def test_versions_remain_together_after_verified_download(self):
         data = b'new verified image'
         item = {'id': 'sample', 'path': 'Installers/Linux/Sample/amd64'}
         with tempfile.TemporaryDirectory() as temp:
@@ -66,10 +66,10 @@ class ArchiveTests(unittest.TestCase):
             resolved = ('https://example.com/sample-2.iso', 'sample-2.iso', 'sha256', hashlib.sha256(data).hexdigest())
             with patch('archive.request', return_value=Response(data)):
                 archive.sync_item(root, item, resolved)
-            self.assertEqual((root / 'Legacy' / item['path'] / 'sample-1.iso').read_bytes(), b'old image')
+            self.assertEqual((folder / 'sample-1.iso').read_bytes(), b'old image')
             self.assertEqual((folder / 'sample-2.iso').read_bytes(), data)
 
-    def test_fixed_filename_preserves_old_bytes_and_existing_history(self):
+    def test_fixed_filename_keeps_existing_path_and_adds_changed_media_alongside(self):
         item = {'id': 'sample', 'path': 'Tools/Sample'}
         data = b'new image'
         with tempfile.TemporaryDirectory() as temp:
@@ -77,13 +77,16 @@ class ArchiveTests(unittest.TestCase):
             folder = root / item['path']
             folder.mkdir(parents=True)
             (folder / 'image.iso').write_bytes(b'old image')
-            history = root / 'Legacy' / item['path']
-            history.mkdir(parents=True)
-            (history / 'image.iso').write_bytes(b'even older image')
+            resolved = ('https://example.com/image.iso', 'image.iso', 'sha256', hashlib.sha256(data).hexdigest())
             with patch('archive.request', return_value=Response(data)):
-                archive.sync_item(root, item, ('https://example.com/image.iso', 'image.iso', 'sha256', hashlib.sha256(data).hexdigest()))
-            self.assertEqual((history / 'image.iso').read_bytes(), b'even older image')
-            self.assertEqual(sorted(p.read_bytes() for p in history.rglob('image.iso')), sorted([b'old image', b'even older image']))
+                archive.sync_item(root, item, resolved)
+            self.assertEqual((folder / 'image.iso').read_bytes(), b'old image')
+            new_path = archive.versioned_path(folder, 'image.iso', resolved[3])
+            self.assertEqual(new_path.read_bytes(), data)
+            metadata = json.loads((folder / 'latest.json').read_text())
+            self.assertEqual(metadata['file'], new_path.name)
+            with patch('archive.request', side_effect=AssertionError('must reuse verified version')):
+                self.assertEqual(archive.sync_item(root, item, resolved), 'verified existing')
 
     def test_natural_release_selection_excludes_prereleases(self):
         value = 'a' * 64
