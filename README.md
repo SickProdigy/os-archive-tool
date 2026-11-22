@@ -1,0 +1,108 @@
+# OS Archive Tool
+
+Monthly installation-media updates for the existing `Operating-Systems` collection. Uses Python's standard library, publisher release metadata and SHA256/SHA512 checksums. Runs unattended on Debian with Docker Compose; the same CLI also runs on Windows with Python 3.11 or newer.
+
+This updates **downloaded installation media**, not installed operating systems, virtual machines, USB sticks or Ventoy installations.
+
+## Start on Debian
+
+Use this existing shared checkout; Windows and Debian see the same source files. From the repository directory:
+
+```sh
+cp .env.example .env
+id
+# Edit .env: set PUID and PGID to the archive owner's numeric IDs.
+# OS_ARCHIVE_DIR defaults to ../../Operating-Systems, relative to this repository.
+docker compose build updater
+docker compose run --rm updater check
+docker compose up -d updater
+docker compose logs -f --tail=100 updater
+```
+
+The daemon runs immediately if it has not completed an update this UTC calendar month. It checks daily thereafter, updating once in each new month. A failed source does not stop the remaining sources; a failed monthly run is retried the following day. Successfully downloaded files are hashed and reused. `restart: unless-stopped` brings the service back after a Docker/server restart. No host cron, sudo or open network ports are needed. This adds a monthly media-download job; it does not change any other Compose stack.
+
+The first full run can download **many tens of gigabytes**, particularly Debian DVD, Kali everything/VM, desktop distributions and ARM images. All automatic catalog entries are selected by default. To run a smaller scheduled selection, add a Compose override, for example:
+
+```yaml
+# compose.override.yaml
+services:
+  updater:
+    command: [daemon, --only, debian-amd64-netinst, ubuntu-lts-amd64-desktop, proxmox]
+```
+
+After changing the catalog or Python code, run `docker compose up -d --build updater`. After changing only `.env` or Compose configuration, run `docker compose up -d updater`.
+
+## Layout and retention
+
+```text
+Operating-Systems/
+  Current/
+    debian-amd64-netinst/
+      debian-<version>-amd64-netinst.iso
+      latest.json
+    kali-raspberry-pi-arm64/
+      kali-linux-<version>-raspberry-pi-arm64.img.xz
+      latest.json
+    ...
+  update-report.json
+  .os-archive-month
+  .os-archive.lock
+  Arm/                       existing collection preserved
+  Linux/
+  Temple-OS/
+  Unix/
+  Ventoy2Disk/
+  Windows/
+  ...                        existing root files preserved
+```
+
+New downloads use consistent product/architecture folders under `Current`. Versioned filenames are retained when a new release arrives. `latest.json` identifies the latest successfully verified image and its publisher URL/hash. Products with a fixed filename (such as netboot.xyz and Hiren's) replace that managed file only after the new download passes verification. There is no automatic pruning: allow room for retained releases and periodically review storage usage.
+
+No existing files are renamed, moved, deleted, extracted or executed. Historical Windows/macOS/TempleOS images and VM archives stay in their original locations. An eventual `Legacy` folder could consolidate these, but migration is intentionally separate from updating so old filenames, Ventoy references and VM paths keep working.
+
+Downloads stream to a `.part` file in the destination directory, verify length when supplied and verify the publisher digest before atomic replacement. Failed downloads discard the partial file and preserve the previous image. Interrupted transfers restart from zero; there is no resume. A kernel lock prevents overlapping writers and releases automatically after a crash. The lock file itself remains present; do not delete it while a writer is running.
+
+Checksums are retrieved over HTTPS. This detects corruption against the publisher's metadata; **PGP signatures are not verified** and the tool does not claim independent signing-key authentication. Missing hashes, ambiguous assets and changed metadata produce errors instead of unverified downloads. Publisher mirror redirects must finish on HTTPS.
+
+## Commands
+
+```sh
+# Metadata discovery only; no image downloads or archive writes
+docker compose run --rm updater check
+docker compose run --rm updater check --only debian-amd64-netinst proxmox
+
+# One update now (stop the daemon first to avoid its writer lock)
+docker compose stop updater
+docker compose run --rm updater sync
+docker compose start updater
+
+# Inventory paths and byte sizes without hashing large files
+docker compose run --rm updater inventory > inventory.jsonl
+
+# Validation
+python -m unittest discover -s tests -v
+```
+
+On Windows, from this repository, `python archive.py check` and `python archive.py sync` automatically find `../../Operating-Systems`. Use `--root "S:\Documents\prodigy\Coding-Programming\Operating-Systems"` to supply an explicit path. Prefer the Debian daemon for unattended operation while the Windows PC is off.
+
+One-shot `check` and `sync` exit nonzero if any selected automatic provider fails. A `manual` entry is informational and does not fail the run. Each source prints one JSON status record. `sync` writes `Operating-Systems/update-report.json`; a subset run replaces that report with its selected results. The daemon logs each run; `.os-archive-month` records the most recent fully successful calendar month. To force another daemon run within a completed month, stop it, remove only `.os-archive-month`, then start it. Ordinary one-shot `sync` does not alter that monthly marker.
+
+## Catalog coverage
+
+`catalog.json` explicitly tracks the families found in the existing collection. Each entry has a stable ID and either a resolver configuration or a manual-download reason/link. Architecture, board, desktop and installer type remain separate choices. The generated [CATALOG.md](CATALOG.md) lists every configured target and manual exception.
+
+Automatic providers cover Debian netinst/DVD; latest Ubuntu LTS desktop/server; Alpine standard, minirootfs and Raspberry Pi variants; Raspberry Pi OS 32/64-bit desktop/lite/full; Kali netinst/everything/VMware and the three existing Pi targets; Fedora Workstation; Arch; Mint Cinnamon; Manjaro KDE; Deepin; Parrot Security; Tails ISO; FreeBSD disc1; Armbian UEFI arm64 Ubuntu GNOME/Debian minimal; Proxmox VE; OpenWrt x86-64 BIOS squashfs; LibreELEC Pi2/Pi4; Clonezilla ISO/ZIP; GParted; SystemRescue; OpenMediaVault; Hiren's; Ventoy Windows ZIP; netboot.xyz ISO/USB; and ZealOS BIOS/UEFI releases.
+
+Ubuntu follows the newest even-year April LTS, including point releases. Armbian follows its `current` kernel channel with explicit stable Ubuntu/Debian codenames; extend the allowed codenames when a new stable base is adopted. LibreELEC excludes staged `.95` beta builds by matching the release version to its channel. FreeBSD excludes directories without final RELEASE checksums. Alpine and other filename patterns exclude alpha/beta/RC builds. GitHub providers require a SHA256 release-asset digest; an old asset without one fails visibly.
+
+Manual entries are **not automatically updated**. They include account/interactive downloads (RHEL, Windows, macOS, elementary), historical collections (CentOS 7, TempleOS, Shrine, FalconFour), and products still needing dedicated metadata/format handling (CAINE, Slax, SliTaz, RetroPie, Lakka, HiveOS, Steam Deck recovery, MediCat, PassMark MemTest86, FreeDOS and Ubuntu GamePack). The FreeBSD VMware disk is also retained manually; the automatic FreeBSD target is disc1. These are explicitly documented limitations, not silently substituted editions. Existing unsupported old architectures stay archived; this tool does not pretend a new amd64 release replaces an old i386 image.
+
+To add an automatic source, use its official stable release metadata and SHA256/SHA512 checksum, add an exact edition/architecture pattern, add a focused resolver test if needed, and run `check --only <id>` before enabling downloads. To exclude a source, use `--only` or remove its catalog entry. Catalog and code changes belong in Git; images, `.env`, inventory output and runtime reports do not.
+
+## Troubleshooting
+
+- **Permission denied:** compare `id` with `.env` PUID/PGID and the ownership/write permissions on the existing archive directory. This is the same server-local storage exported to Windows; it is not a second clone or a remote Docker bind mount.
+- **Writer lock:** the daemon owns the archive while running. Stop it before a one-shot sync. Check for a running process/container rather than deleting the lock file.
+- **HTTP, checksum or metadata error:** read the source's error record and retry `check --only <id>`. Do not bypass verification. Upstream pages and mirror availability can change.
+- **Low disk space:** downloads with a known length require that size plus a 512 MiB reserve. Retained images consume space; no files are removed automatically.
+- **No new monthly run:** inspect `.os-archive-month`, `update-report.json` and `docker compose logs updater`. Starting a container alone does not prove any image finished downloading.

@@ -1,0 +1,15 @@
+services:
+  updater:
+    build: .
+    restart: unless-stopped
+    init: true
+    user: "${PUID:-1000}:${PGID:-1000}"
+    environment:
+      ARCHIVE_ROOT: /archive
+    volumes:
+      - "${OS_ARCHIVE_DIR:-../../Operating-Systems}:/archive"
+    logging:
+      driver: json-file
+      options:
+        max-size: 10m
+        max-file: "3"
