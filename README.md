@@ -47,8 +47,7 @@ Operating-Systems/
     RaspberryPiOS/arm64-lite/
     Kali/raspberry-pi-arm64/
     RetroPie/rpi4_400/
-  Recovery/                  Clonezilla, GParted, Hiren's, SystemRescue, etc.
-  Tools/                     Ventoy, netboot.xyz, MemTest86, installer utilities
+  Tools/                     Clonezilla, GParted, Hiren's, SystemRescue, Ventoy, etc.
   Virtual-Machines/          Linux, BSD, Windows and macOS VM bundles
   .organization/             Local move journal and before/verification inventories
   update-report.json

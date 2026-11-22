@@ -233,7 +233,7 @@
     "kind": "manual",
     "url": "https://www.caine-live.net/",
     "reason": "Needs official image/checksum discovery.",
-    "path": "Recovery/CAINE"
+    "path": "Tools/CAINE"
   },
   {
     "id": "rhel",
@@ -297,7 +297,7 @@
     "folder": "sysresccd-x86",
     "filename": "systemrescue-{version}-amd64.iso",
     "checksum_suffix": ".sha256",
-    "path": "Recovery/SystemRescue/amd64"
+    "path": "Tools/SystemRescue/amd64"
   },
   {
     "id": "proxmox",
@@ -335,20 +335,20 @@
     "kind": "manual",
     "url": "https://store.steampowered.com/steamos/download/",
     "reason": "Recovery/repair image discovery needs publisher checksum support.",
-    "path": "Recovery/SteamDeck"
+    "path": "Tools/SteamDeck"
   },
   {
     "id": "hirens",
     "kind": "hirens",
     "url": "https://www.hirensbootcd.org/download/",
-    "path": "Recovery/HirensBootCD/amd64"
+    "path": "Tools/HirensBootCD/amd64"
   },
   {
     "id": "medicat",
     "kind": "manual",
     "url": "https://medicatusb.com/",
     "reason": "Large multi-part/download workflow; retain existing archive.",
-    "path": "Recovery/MediCat"
+    "path": "Tools/MediCat"
   },
   {
     "id": "memtest86",
@@ -390,7 +390,7 @@
     "kind": "manual",
     "url": "https://falconfour.com/",
     "reason": "Historical recovery collection; no supported automatic update source.",
-    "path": "Recovery/FalconFour"
+    "path": "Tools/FalconFour"
   },
   {
     "id": "ubuntu-gamepack",
@@ -461,7 +461,7 @@
     "url": "https://gparted.org/gparted-live/stable/CHECKSUMS.TXT",
     "download_base": "https://downloads.sourceforge.net/project/gparted/gparted-live-stable/{version}/",
     "pattern": "gparted-live-(?P<version>[0-9.]+-[0-9]+)-amd64\\.iso",
-    "path": "Recovery/GParted/amd64"
+    "path": "Tools/GParted/amd64"
   },
   {
     "id": "clonezilla-iso",
@@ -469,7 +469,7 @@
     "url": "https://clonezilla.org/downloads/stable/checksums.php",
     "download_base": "https://downloads.sourceforge.net/project/clonezilla/clonezilla_live_stable/{version}/",
     "pattern": "clonezilla-live-(?P<version>[0-9.]+-[0-9]+)-amd64\\.iso",
-    "path": "Recovery/Clonezilla/amd64-iso"
+    "path": "Tools/Clonezilla/amd64-iso"
   },
   {
     "id": "clonezilla-zip",
@@ -477,7 +477,7 @@
     "url": "https://clonezilla.org/downloads/stable/checksums.php",
     "download_base": "https://downloads.sourceforge.net/project/clonezilla/clonezilla_live_stable/{version}/",
     "pattern": "clonezilla-live-(?P<version>[0-9.]+-[0-9]+)-amd64\\.zip",
-    "path": "Recovery/Clonezilla/amd64-zip"
+    "path": "Tools/Clonezilla/amd64-zip"
   },
   {
     "id": "armbian-uefi-arm64-ubuntu-gnome",

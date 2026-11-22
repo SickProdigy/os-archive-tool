@@ -36,7 +36,7 @@
 | `deepin` | automatic | `Installers/Linux/Deepin/amd64` | [Publisher](https://www.deepin.org/en/download/): deepin-desktop-community-[0-9.]+-amd64.iso |
 | `elementary` | manual | `Installers/Linux/elementaryOS` | [Publisher](https://elementary.io/): Interactive download selection. |
 | `parrot` | automatic | `Installers/Linux/Parrot/Security-amd64` | [Publisher](https://deb.parrot.sh/parrot/iso/): Parrot-security-[0-9.]+_amd64.iso |
-| `caine` | manual | `Recovery/CAINE` | [Publisher](https://www.caine-live.net/): Needs official image/checksum discovery. |
+| `caine` | manual | `Tools/CAINE` | [Publisher](https://www.caine-live.net/): Needs official image/checksum discovery. |
 | `rhel` | manual | `Installers/Linux/RHEL` | [Publisher](https://access.redhat.com/downloads/): Red Hat account/subscription download. |
 | `centos7` | manual | `Installers/Linux/CentOS-7` | [Publisher](https://vault.centos.org/): Historical end-of-life CentOS 7; retain as legacy, choose successor separately. |
 | `tails` | automatic | `Installers/Linux/Tails/amd64-iso` | [Publisher](https://tails.net/install/v2/Tails/amd64/stable/latest.json): tails |
@@ -45,20 +45,20 @@
 | `freebsd` | automatic | `Installers/BSD/FreeBSD/amd64-disc1` | [Publisher](https://download.freebsd.org/releases/amd64/amd64/ISO-IMAGES/): FreeBSD-[0-9.]+-RELEASE-amd64-disc1.iso |
 | `retropie` | manual | `ARM/RetroPie` | [Publisher](https://retropie.org.uk/download/): Keep separate Pi 1/Zero, Pi 2/3/Zero2 and Pi 4/400 images; old releases may remain latest. |
 | `lakka` | manual | `ARM/Lakka` | [Publisher](https://www.lakka.tv/get/): Original RPi target needs explicit hardware confirmation. |
-| `systemrescue` | automatic | `Recovery/SystemRescue/amd64` | [Publisher](https://sourceforge.net/projects/systemrescuecd/files/sysresccd-x86/): systemrescue-{version}-amd64.iso |
+| `systemrescue` | automatic | `Tools/SystemRescue/amd64` | [Publisher](https://sourceforge.net/projects/systemrescuecd/files/sysresccd-x86/): systemrescue-{version}-amd64.iso |
 | `proxmox` | automatic | `Installers/Linux/Proxmox-VE/amd64` | [Publisher](https://download.proxmox.com/iso/): proxmox-ve_[0-9.]+-[0-9]+\.iso |
 | `openmediavault` | automatic | `Installers/Linux/OpenMediaVault/amd64` | [Publisher](https://sourceforge.net/projects/openmediavault/files/iso/): openmediavault_{version}-amd64.iso |
 | `openwrt` | automatic | `Installers/Linux/OpenWrt/x86-64-bios-squashfs` | [Publisher](https://downloads.openwrt.org/.versions.json): openwrt-[0-9.]+-x86-64-generic-squashfs-combined.img.gz |
 | `hiveos` | manual | `Installers/Linux/HiveOS` | [Publisher](https://hiveon.com/install/): Needs stable image/checksum metadata. |
-| `steamdeck` | manual | `Recovery/SteamDeck` | [Publisher](https://store.steampowered.com/steamos/download/): Recovery/repair image discovery needs publisher checksum support. |
-| `hirens` | automatic | `Recovery/HirensBootCD/amd64` | [Publisher](https://www.hirensbootcd.org/download/): hirens |
-| `medicat` | manual | `Recovery/MediCat` | [Publisher](https://medicatusb.com/): Large multi-part/download workflow; retain existing archive. |
+| `steamdeck` | manual | `Tools/SteamDeck` | [Publisher](https://store.steampowered.com/steamos/download/): Recovery/repair image discovery needs publisher checksum support. |
+| `hirens` | automatic | `Tools/HirensBootCD/amd64` | [Publisher](https://www.hirensbootcd.org/download/): hirens |
+| `medicat` | manual | `Tools/MediCat` | [Publisher](https://medicatusb.com/): Large multi-part/download workflow; retain existing archive. |
 | `memtest86` | manual | `Tools/MemTest86` | [Publisher](https://www.memtest86.com/download.htm): PassMark media format changed; ISO and USB packages are not interchangeable. |
 | `freedos` | manual | `Installers/DOS/FreeDOS` | [Publisher](https://www.freedos.org/download/): LiveCD edition; needs official checksum discovery. |
 | `windows` | manual | `Installers/Windows` | [Publisher](https://www.microsoft.com/software-download/): Windows 11/10 downloads require interactive edition/language selection and expiring URLs. Keep 98/XP/7 and existing VM archives as legacy. |
 | `macos` | manual | `Installers/macOS` | [Publisher](https://support.apple.com/102662): Obtain installers using Apple supported tools on a compatible Mac. Preserve existing DMG/ISO/VM archives. |
 | `templeos` | manual | `Installers/Other/TempleOS` | [Publisher](https://templeos.org/): Historical final release; preserve distro and supplemental media. |
-| `falconfour` | manual | `Recovery/FalconFour` | [Publisher](https://falconfour.com/): Historical recovery collection; no supported automatic update source. |
+| `falconfour` | manual | `Tools/FalconFour` | [Publisher](https://falconfour.com/): Historical recovery collection; no supported automatic update source. |
 | `ubuntu-gamepack` | manual | `Installers/Linux/Ubuntu-GamePack` | [Publisher](https://ualinux.com/en/ubuntu-gamepack): Separate derivative; not replaced by standard Ubuntu. |
 | `libreelec-rpi2` | automatic | `ARM/LibreELEC/RPi2` | [Publisher](https://releases.libreelec.tv/releases.json): LibreELEC-RPi2\.(?:arm&#124;aarch64)-[0-9.]+.img.gz |
 | `libreelec-rpi4` | automatic | `ARM/LibreELEC/RPi4` | [Publisher](https://releases.libreelec.tv/releases.json): LibreELEC-RPi4\.(?:arm&#124;aarch64)-[0-9.]+.img.gz |
@@ -67,8 +67,8 @@
 | `kali-raspberry-pi-arm64` | automatic | `ARM/Kali/raspberry-pi-arm64` | [Publisher](https://kali.download/arm-images/current/): kali-linux-[0-9.]+-raspberry-pi-arm64.img.xz |
 | `kali-raspberry-pi-armhf` | automatic | `ARM/Kali/raspberry-pi-armhf` | [Publisher](https://kali.download/arm-images/current/): kali-linux-[0-9.]+-raspberry-pi-armhf.img.xz |
 | `kali-raspberry-pi-zero-2-w-armhf` | automatic | `ARM/Kali/raspberry-pi-zero-2-w-armhf` | [Publisher](https://kali.download/arm-images/current/): kali-linux-[0-9.]+-raspberry-pi-zero-2-w-armhf.img.xz |
-| `gparted-iso` | automatic | `Recovery/GParted/amd64` | [Publisher](https://gparted.org/gparted-live/stable/CHECKSUMS.TXT): gparted-live-(?P<version>[0-9.]+-[0-9]+)-amd64\.iso |
-| `clonezilla-iso` | automatic | `Recovery/Clonezilla/amd64-iso` | [Publisher](https://clonezilla.org/downloads/stable/checksums.php): clonezilla-live-(?P<version>[0-9.]+-[0-9]+)-amd64\.iso |
-| `clonezilla-zip` | automatic | `Recovery/Clonezilla/amd64-zip` | [Publisher](https://clonezilla.org/downloads/stable/checksums.php): clonezilla-live-(?P<version>[0-9.]+-[0-9]+)-amd64\.zip |
+| `gparted-iso` | automatic | `Tools/GParted/amd64` | [Publisher](https://gparted.org/gparted-live/stable/CHECKSUMS.TXT): gparted-live-(?P<version>[0-9.]+-[0-9]+)-amd64\.iso |
+| `clonezilla-iso` | automatic | `Tools/Clonezilla/amd64-iso` | [Publisher](https://clonezilla.org/downloads/stable/checksums.php): clonezilla-live-(?P<version>[0-9.]+-[0-9]+)-amd64\.iso |
+| `clonezilla-zip` | automatic | `Tools/Clonezilla/amd64-zip` | [Publisher](https://clonezilla.org/downloads/stable/checksums.php): clonezilla-live-(?P<version>[0-9.]+-[0-9]+)-amd64\.zip |
 | `armbian-uefi-arm64-ubuntu-gnome` | automatic | `ARM/Armbian/UEFI-arm64/Ubuntu-GNOME` | [Publisher](https://dl.armbian.com/uefi-arm64/archive/): Armbian_[0-9.]+_Uefi-arm64_(?:noble&#124;resolute)_current_[0-9.]+_gnome_desktop.img.xz |
 | `armbian-uefi-arm64-debian-minimal` | automatic | `ARM/Armbian/UEFI-arm64/Debian-minimal` | [Publisher](https://dl.armbian.com/uefi-arm64/archive/): Armbian_[0-9.]+_Uefi-arm64_(?:bookworm&#124;trixie)_current_[0-9.]+_minimal.img.xz |
