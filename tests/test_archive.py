@@ -55,6 +55,36 @@ class ArchiveTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 archive.safe_child(Path(temp), '../elsewhere')
 
+    def test_new_layout_archives_old_only_after_verified_download(self):
+        data = b'new verified image'
+        item = {'id': 'sample', 'path': 'Installers/Linux/Sample/amd64'}
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            folder = root / item['path']
+            folder.mkdir(parents=True)
+            (folder / 'sample-1.iso').write_bytes(b'old image')
+            resolved = ('https://example.com/sample-2.iso', 'sample-2.iso', 'sha256', hashlib.sha256(data).hexdigest())
+            with patch('archive.request', return_value=Response(data)):
+                archive.sync_item(root, item, resolved)
+            self.assertEqual((root / 'Legacy' / item['path'] / 'sample-1.iso').read_bytes(), b'old image')
+            self.assertEqual((folder / 'sample-2.iso').read_bytes(), data)
+
+    def test_fixed_filename_preserves_old_bytes_and_existing_history(self):
+        item = {'id': 'sample', 'path': 'Tools/Sample'}
+        data = b'new image'
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            folder = root / item['path']
+            folder.mkdir(parents=True)
+            (folder / 'image.iso').write_bytes(b'old image')
+            history = root / 'Legacy' / item['path']
+            history.mkdir(parents=True)
+            (history / 'image.iso').write_bytes(b'even older image')
+            with patch('archive.request', return_value=Response(data)):
+                archive.sync_item(root, item, ('https://example.com/image.iso', 'image.iso', 'sha256', hashlib.sha256(data).hexdigest()))
+            self.assertEqual((history / 'image.iso').read_bytes(), b'even older image')
+            self.assertEqual(sorted(p.read_bytes() for p in history.rglob('image.iso')), sorted([b'old image', b'even older image']))
+
     def test_natural_release_selection_excludes_prereleases(self):
         value = 'a' * 64
         sums = '\n'.join(value + '  ' + name for name in ['os-9.9.iso', 'os-10.1.iso', 'os-11.0-rc1.iso'])

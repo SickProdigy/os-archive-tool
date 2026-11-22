@@ -5,7 +5,8 @@
     "url": "https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/",
     "pattern": "debian-[0-9.]+-amd64-netinst.iso",
     "sums": "SHA512SUMS",
-    "algorithm": "sha512"
+    "algorithm": "sha512",
+    "path": "Installers/Linux/Debian/amd64-netinst"
   },
   {
     "id": "debian-amd64-dvd",
@@ -13,129 +14,151 @@
     "url": "https://cdimage.debian.org/debian-cd/current/amd64/iso-dvd/",
     "pattern": "debian-[0-9.]+-amd64-DVD-1.iso",
     "sums": "SHA512SUMS",
-    "algorithm": "sha512"
+    "algorithm": "sha512",
+    "path": "Installers/Linux/Debian/amd64-dvd"
   },
   {
     "id": "ubuntu-lts-amd64-desktop",
     "kind": "ubuntu",
     "url": "https://releases.ubuntu.com/",
     "pattern": "ubuntu-[0-9.]+-desktop-amd64.iso",
-    "sums": "SHA256SUMS"
+    "sums": "SHA256SUMS",
+    "path": "Installers/Linux/Ubuntu/amd64-desktop"
   },
   {
     "id": "ubuntu-lts-amd64-live-server",
     "kind": "ubuntu",
     "url": "https://releases.ubuntu.com/",
     "pattern": "ubuntu-[0-9.]+-live-server-amd64.iso",
-    "sums": "SHA256SUMS"
+    "sums": "SHA256SUMS",
+    "path": "Installers/Linux/Ubuntu/amd64-server"
   },
   {
     "id": "alpine-standard-x86",
     "kind": "directory",
     "url": "https://dl-cdn.alpinelinux.org/alpine/latest-stable/releases/x86/",
-    "pattern": "alpine-standard-[0-9.]+-x86.iso"
+    "pattern": "alpine-standard-[0-9.]+-x86.iso",
+    "path": "Installers/Linux/Alpine/standard-x86"
   },
   {
     "id": "alpine-standard-x86_64",
     "kind": "directory",
     "url": "https://dl-cdn.alpinelinux.org/alpine/latest-stable/releases/x86_64/",
-    "pattern": "alpine-standard-[0-9.]+-x86_64.iso"
+    "pattern": "alpine-standard-[0-9.]+-x86_64.iso",
+    "path": "Installers/Linux/Alpine/standard-x86_64"
   },
   {
     "id": "alpine-standard-armv7",
     "kind": "directory",
     "url": "https://dl-cdn.alpinelinux.org/alpine/latest-stable/releases/armv7/",
-    "pattern": "alpine-standard-[0-9.]+-armv7.iso"
+    "pattern": "alpine-standard-[0-9.]+-armv7.iso",
+    "path": "ARM/Alpine/standard-armv7"
   },
   {
     "id": "alpine-standard-aarch64",
     "kind": "directory",
     "url": "https://dl-cdn.alpinelinux.org/alpine/latest-stable/releases/aarch64/",
-    "pattern": "alpine-standard-[0-9.]+-aarch64.iso"
+    "pattern": "alpine-standard-[0-9.]+-aarch64.iso",
+    "path": "ARM/Alpine/standard-aarch64"
   },
   {
     "id": "alpine-minirootfs-x86_64",
     "kind": "directory",
     "url": "https://dl-cdn.alpinelinux.org/alpine/latest-stable/releases/x86_64/",
-    "pattern": "alpine-minirootfs-[0-9.]+-x86_64.tar.gz"
+    "pattern": "alpine-minirootfs-[0-9.]+-x86_64.tar.gz",
+    "path": "Installers/Linux/Alpine/minirootfs-x86_64"
   },
   {
     "id": "alpine-rpi-armhf",
     "kind": "directory",
     "url": "https://dl-cdn.alpinelinux.org/alpine/latest-stable/releases/armhf/",
-    "pattern": "alpine-rpi-[0-9.]+-armhf.img.gz"
+    "pattern": "alpine-rpi-[0-9.]+-armhf.img.gz",
+    "path": "ARM/Alpine/RPi-armhf"
   },
   {
     "id": "alpine-rpi-armv7",
     "kind": "directory",
     "url": "https://dl-cdn.alpinelinux.org/alpine/latest-stable/releases/armv7/",
-    "pattern": "alpine-rpi-[0-9.]+-armv7.img.gz"
+    "pattern": "alpine-rpi-[0-9.]+-armv7.img.gz",
+    "path": "ARM/Alpine/RPi-armv7"
   },
   {
     "id": "alpine-rpi-aarch64",
     "kind": "directory",
     "url": "https://dl-cdn.alpinelinux.org/alpine/latest-stable/releases/aarch64/",
-    "pattern": "alpine-rpi-[0-9.]+-aarch64.img.gz"
+    "pattern": "alpine-rpi-[0-9.]+-aarch64.img.gz",
+    "path": "ARM/Alpine/RPi-aarch64"
   },
   {
     "id": "raspios-armhf",
     "kind": "raspi",
-    "url": "https://downloads.raspberrypi.com/raspios_armhf/images/"
+    "url": "https://downloads.raspberrypi.com/raspios_armhf/images/",
+    "path": "ARM/RaspberryPiOS/armhf"
   },
   {
     "id": "raspios-armhf-lite",
     "kind": "raspi",
-    "url": "https://downloads.raspberrypi.com/raspios_lite_armhf/images/"
+    "url": "https://downloads.raspberrypi.com/raspios_lite_armhf/images/",
+    "path": "ARM/RaspberryPiOS/armhf-lite"
   },
   {
     "id": "raspios-armhf-full",
     "kind": "raspi",
-    "url": "https://downloads.raspberrypi.com/raspios_full_armhf/images/"
+    "url": "https://downloads.raspberrypi.com/raspios_full_armhf/images/",
+    "path": "ARM/RaspberryPiOS/armhf-full"
   },
   {
     "id": "raspios-arm64",
     "kind": "raspi",
-    "url": "https://downloads.raspberrypi.com/raspios_arm64/images/"
+    "url": "https://downloads.raspberrypi.com/raspios_arm64/images/",
+    "path": "ARM/RaspberryPiOS/arm64"
   },
   {
     "id": "raspios-arm64-lite",
     "kind": "raspi",
-    "url": "https://downloads.raspberrypi.com/raspios_lite_arm64/images/"
+    "url": "https://downloads.raspberrypi.com/raspios_lite_arm64/images/",
+    "path": "ARM/RaspberryPiOS/arm64-lite"
   },
   {
     "id": "raspios-arm64-full",
     "kind": "raspi",
-    "url": "https://downloads.raspberrypi.com/raspios_full_arm64/images/"
+    "url": "https://downloads.raspberrypi.com/raspios_full_arm64/images/",
+    "path": "ARM/RaspberryPiOS/arm64-full"
   },
   {
     "id": "ventoy-windows",
     "kind": "github",
     "repo": "ventoy/Ventoy",
-    "pattern": "ventoy-[0-9.]+-windows.zip"
+    "pattern": "ventoy-[0-9.]+-windows.zip",
+    "path": "Tools/Ventoy/Windows"
   },
   {
     "id": "netboot-iso",
     "kind": "github",
     "repo": "netbootxyz/netboot.xyz",
-    "pattern": "netboot.xyz.iso"
+    "pattern": "netboot.xyz.iso",
+    "path": "Tools/netboot.xyz/ISO"
   },
   {
     "id": "netboot-usb",
     "kind": "github",
     "repo": "netbootxyz/netboot.xyz",
-    "pattern": "netboot.xyz.img"
+    "pattern": "netboot.xyz.img",
+    "path": "Tools/netboot.xyz/USB"
   },
   {
     "id": "zealos-bios",
     "kind": "github",
     "repo": "Zeal-Operating-System/ZealOS",
-    "pattern": "ZealOS-PublicDomain-BIOS-.*\\.iso"
+    "pattern": "ZealOS-PublicDomain-BIOS-.*\\.iso",
+    "path": "Installers/Other/ZealOS/BIOS"
   },
   {
     "id": "zealos-uefi",
     "kind": "github",
     "repo": "Zeal-Operating-System/ZealOS",
-    "pattern": "ZealOS-BSD2-UEFI-.*\\.iso"
+    "pattern": "ZealOS-BSD2-UEFI-.*\\.iso",
+    "path": "Installers/Other/ZealOS/UEFI"
   },
   {
     "id": "shrine",
@@ -143,31 +166,36 @@
     "repo": "minexew/Shrine",
     "pattern": "Shrine.*\\.iso",
     "url": "https://github.com/minexew/Shrine/releases",
-    "reason": "Historical releases have no publisher SHA256 digest. Preserve existing ISO."
+    "reason": "Historical releases have no publisher SHA256 digest. Preserve existing ISO.",
+    "path": "Legacy/Installers/Other/Shrine"
   },
   {
     "id": "archlinux",
     "kind": "arch",
-    "url": "https://archlinux.org/releng/releases/json/"
+    "url": "https://archlinux.org/releng/releases/json/",
+    "path": "Installers/Linux/Arch/x86_64"
   },
   {
     "id": "kali",
     "kind": "sums",
     "url": "https://cdimage.kali.org/current/",
     "sums": "SHA256SUMS",
-    "pattern": "kali-linux-[0-9.]+-installer-netinst-amd64.iso"
+    "pattern": "kali-linux-[0-9.]+-installer-netinst-amd64.iso",
+    "path": "Installers/Linux/Kali/amd64-netinst"
   },
   {
     "id": "fedora",
     "kind": "fedora",
-    "url": "https://fedoraproject.org/releases.json"
+    "url": "https://fedoraproject.org/releases.json",
+    "path": "Installers/Linux/Fedora/Workstation-x86_64"
   },
   {
     "id": "linuxmint",
     "kind": "versioned",
     "url": "https://mirrors.edge.kernel.org/linuxmint/stable/",
     "sums": "sha256sum.txt",
-    "pattern": "linuxmint-[0-9.]+-cinnamon-64bit.iso"
+    "pattern": "linuxmint-[0-9.]+-cinnamon-64bit.iso",
+    "path": "Installers/Linux/LinuxMint/Cinnamon-amd64"
   },
   {
     "id": "manjaro",
@@ -175,79 +203,92 @@
     "project": "manjarolinux",
     "folder": "kde",
     "pattern": "manjaro-kde-[0-9.]+-[0-9]+-linux[0-9]+.iso",
-    "checksum_suffix": ".sha256"
+    "checksum_suffix": ".sha256",
+    "path": "Installers/Linux/Manjaro/KDE-x86_64"
   },
   {
     "id": "deepin",
     "kind": "deepin",
     "url": "https://www.deepin.org/en/download/",
-    "pattern": "deepin-desktop-community-[0-9.]+-amd64.iso"
+    "pattern": "deepin-desktop-community-[0-9.]+-amd64.iso",
+    "path": "Installers/Linux/Deepin/amd64"
   },
   {
     "id": "elementary",
     "kind": "manual",
     "url": "https://elementary.io/",
-    "reason": "Interactive download selection."
+    "reason": "Interactive download selection.",
+    "path": "Installers/Linux/elementaryOS"
   },
   {
     "id": "parrot",
     "kind": "versioned",
     "url": "https://deb.parrot.sh/parrot/iso/",
     "sums": "signed-hashes.txt",
-    "pattern": "Parrot-security-[0-9.]+_amd64.iso"
+    "pattern": "Parrot-security-[0-9.]+_amd64.iso",
+    "path": "Installers/Linux/Parrot/Security-amd64"
   },
   {
     "id": "caine",
     "kind": "manual",
     "url": "https://www.caine-live.net/",
-    "reason": "Needs official image/checksum discovery."
+    "reason": "Needs official image/checksum discovery.",
+    "path": "Recovery/CAINE"
   },
   {
     "id": "rhel",
     "kind": "manual",
     "url": "https://access.redhat.com/downloads/",
-    "reason": "Red Hat account/subscription download."
+    "reason": "Red Hat account/subscription download.",
+    "path": "Installers/Linux/RHEL"
   },
   {
     "id": "centos7",
     "kind": "manual",
     "url": "https://vault.centos.org/",
-    "reason": "Historical end-of-life CentOS 7; retain as legacy, choose successor separately."
+    "reason": "Historical end-of-life CentOS 7; retain as legacy, choose successor separately.",
+    "path": "Legacy/Installers/Linux/CentOS-7"
   },
   {
     "id": "tails",
     "kind": "tails",
-    "url": "https://tails.net/install/v2/Tails/amd64/stable/latest.json"
+    "url": "https://tails.net/install/v2/Tails/amd64/stable/latest.json",
+    "path": "Installers/Linux/Tails/amd64-iso"
   },
   {
     "id": "slax",
     "kind": "manual",
     "url": "https://www.slax.org/",
-    "reason": "Needs edition selection and checksum provider."
+    "reason": "Needs edition selection and checksum provider.",
+    "path": "Installers/Linux/Slax"
   },
   {
     "id": "slitaz",
     "kind": "manual",
     "url": "https://www.slitaz.org/en/get/",
-    "reason": "Rolling and legacy variants need separate validation."
+    "reason": "Rolling and legacy variants need separate validation.",
+    "path": "Installers/Linux/SliTaz"
   },
   {
     "id": "freebsd",
     "kind": "freebsd",
     "url": "https://download.freebsd.org/releases/amd64/amd64/ISO-IMAGES/",
-    "pattern": "FreeBSD-[0-9.]+-RELEASE-amd64-disc1.iso"
+    "pattern": "FreeBSD-[0-9.]+-RELEASE-amd64-disc1.iso",
+    "path": "Installers/BSD/FreeBSD/amd64-disc1"
   },
   {
     "id": "retropie",
     "kind": "manual",
     "url": "https://retropie.org.uk/download/",
-    "reason": "Keep separate Pi 1/Zero, Pi 2/3/Zero2 and Pi 4/400 images; old releases may remain latest."
+    "reason": "Keep separate Pi 1/Zero, Pi 2/3/Zero2 and Pi 4/400 images; old releases may remain latest.",
+    "path": "ARM/RetroPie"
   },
   {
     "id": "lakka",
     "kind": "manual",
     "url": "https://www.lakka.tv/get/",
-    "reason": "Original RPi target needs explicit hardware confirmation."
+    "reason": "Original RPi target needs explicit hardware confirmation.",
+    "path": "ARM/Lakka"
   },
   {
     "id": "systemrescue",
@@ -255,14 +296,16 @@
     "project": "systemrescuecd",
     "folder": "sysresccd-x86",
     "filename": "systemrescue-{version}-amd64.iso",
-    "checksum_suffix": ".sha256"
+    "checksum_suffix": ".sha256",
+    "path": "Recovery/SystemRescue/amd64"
   },
   {
     "id": "proxmox",
     "kind": "sums",
     "url": "https://download.proxmox.com/iso/",
     "sums": "SHA256SUMS",
-    "pattern": "proxmox-ve_[0-9.]+-[0-9]+\\.iso"
+    "pattern": "proxmox-ve_[0-9.]+-[0-9]+\\.iso",
+    "path": "Installers/Linux/Proxmox-VE/amd64"
   },
   {
     "id": "openmediavault",
@@ -270,161 +313,186 @@
     "project": "openmediavault",
     "folder": "iso",
     "filename": "openmediavault_{version}-amd64.iso",
-    "checksum_suffix": ".sha256"
+    "checksum_suffix": ".sha256",
+    "path": "Installers/Linux/OpenMediaVault/amd64"
   },
   {
     "id": "openwrt",
     "kind": "openwrt",
     "url": "https://downloads.openwrt.org/.versions.json",
-    "pattern": "openwrt-[0-9.]+-x86-64-generic-squashfs-combined.img.gz"
+    "pattern": "openwrt-[0-9.]+-x86-64-generic-squashfs-combined.img.gz",
+    "path": "Installers/Linux/OpenWrt/x86-64-bios-squashfs"
   },
   {
     "id": "hiveos",
     "kind": "manual",
     "url": "https://hiveon.com/install/",
-    "reason": "Needs stable image/checksum metadata."
+    "reason": "Needs stable image/checksum metadata.",
+    "path": "Installers/Linux/HiveOS"
   },
   {
     "id": "steamdeck",
     "kind": "manual",
     "url": "https://store.steampowered.com/steamos/download/",
-    "reason": "Recovery/repair image discovery needs publisher checksum support."
+    "reason": "Recovery/repair image discovery needs publisher checksum support.",
+    "path": "Recovery/SteamDeck"
   },
   {
     "id": "hirens",
     "kind": "hirens",
-    "url": "https://www.hirensbootcd.org/download/"
+    "url": "https://www.hirensbootcd.org/download/",
+    "path": "Recovery/HirensBootCD/amd64"
   },
   {
     "id": "medicat",
     "kind": "manual",
     "url": "https://medicatusb.com/",
-    "reason": "Large multi-part/download workflow; retain existing archive."
+    "reason": "Large multi-part/download workflow; retain existing archive.",
+    "path": "Recovery/MediCat"
   },
   {
     "id": "memtest86",
     "kind": "manual",
     "url": "https://www.memtest86.com/download.htm",
-    "reason": "PassMark media format changed; ISO and USB packages are not interchangeable."
+    "reason": "PassMark media format changed; ISO and USB packages are not interchangeable.",
+    "path": "Tools/MemTest86"
   },
   {
     "id": "freedos",
     "kind": "manual",
     "url": "https://www.freedos.org/download/",
-    "reason": "LiveCD edition; needs official checksum discovery."
+    "reason": "LiveCD edition; needs official checksum discovery.",
+    "path": "Installers/DOS/FreeDOS"
   },
   {
     "id": "windows",
     "kind": "manual",
     "url": "https://www.microsoft.com/software-download/",
-    "reason": "Windows 11/10 downloads require interactive edition/language selection and expiring URLs. Keep 98/XP/7 and existing VM archives as legacy."
+    "reason": "Windows 11/10 downloads require interactive edition/language selection and expiring URLs. Keep 98/XP/7 and existing VM archives as legacy.",
+    "path": "Installers/Windows"
   },
   {
     "id": "macos",
     "kind": "manual",
     "url": "https://support.apple.com/102662",
-    "reason": "Obtain installers using Apple supported tools on a compatible Mac. Preserve existing DMG/ISO/VM archives."
+    "reason": "Obtain installers using Apple supported tools on a compatible Mac. Preserve existing DMG/ISO/VM archives.",
+    "path": "Installers/macOS"
   },
   {
     "id": "templeos",
     "kind": "manual",
     "url": "https://templeos.org/",
-    "reason": "Historical final release; preserve distro and supplemental media."
+    "reason": "Historical final release; preserve distro and supplemental media.",
+    "path": "Legacy/Installers/Other/TempleOS"
   },
   {
     "id": "falconfour",
     "kind": "manual",
     "url": "https://falconfour.com/",
-    "reason": "Historical recovery collection; no supported automatic update source."
+    "reason": "Historical recovery collection; no supported automatic update source.",
+    "path": "Legacy/Recovery/FalconFour"
   },
   {
     "id": "ubuntu-gamepack",
     "kind": "manual",
     "url": "https://ualinux.com/en/ubuntu-gamepack",
-    "reason": "Separate derivative; not replaced by standard Ubuntu."
+    "reason": "Separate derivative; not replaced by standard Ubuntu.",
+    "path": "Installers/Linux/Ubuntu-GamePack"
   },
   {
     "id": "libreelec-rpi2",
     "kind": "libreelec",
     "url": "https://releases.libreelec.tv/releases.json",
     "project": "RPi2.arm",
-    "pattern": "LibreELEC-RPi2\\.(?:arm|aarch64)-[0-9.]+.img.gz"
+    "pattern": "LibreELEC-RPi2\\.(?:arm|aarch64)-[0-9.]+.img.gz",
+    "path": "ARM/LibreELEC/RPi2"
   },
   {
     "id": "libreelec-rpi4",
     "kind": "libreelec",
     "url": "https://releases.libreelec.tv/releases.json",
     "project": "RPi4.aarch64",
-    "pattern": "LibreELEC-RPi4\\.(?:arm|aarch64)-[0-9.]+.img.gz"
+    "pattern": "LibreELEC-RPi4\\.(?:arm|aarch64)-[0-9.]+.img.gz",
+    "path": "ARM/LibreELEC/RPi4"
   },
   {
     "id": "kali-installer-everything-amd64",
     "kind": "sums",
     "url": "https://cdimage.kali.org/current/",
     "sums": "SHA256SUMS",
-    "pattern": "kali-linux-[0-9.]+-installer-everything-amd64\\.iso"
+    "pattern": "kali-linux-[0-9.]+-installer-everything-amd64\\.iso",
+    "path": "Installers/Linux/Kali/amd64-everything"
   },
   {
     "id": "kali-vmware-amd64",
     "kind": "sums",
     "url": "https://cdimage.kali.org/current/",
     "sums": "SHA256SUMS",
-    "pattern": "kali-linux-[0-9.]+-vmware-amd64\\.7z"
+    "pattern": "kali-linux-[0-9.]+-vmware-amd64\\.7z",
+    "path": "Virtual-Machines/Linux/Kali/VMware-amd64"
   },
   {
     "id": "kali-raspberry-pi-arm64",
     "kind": "sums",
     "url": "https://kali.download/arm-images/current/",
     "sums": "SHA256SUMS",
-    "pattern": "kali-linux-[0-9.]+-raspberry-pi-arm64.img.xz"
+    "pattern": "kali-linux-[0-9.]+-raspberry-pi-arm64.img.xz",
+    "path": "ARM/Kali/raspberry-pi-arm64"
   },
   {
     "id": "kali-raspberry-pi-armhf",
     "kind": "sums",
     "url": "https://kali.download/arm-images/current/",
     "sums": "SHA256SUMS",
-    "pattern": "kali-linux-[0-9.]+-raspberry-pi-armhf.img.xz"
+    "pattern": "kali-linux-[0-9.]+-raspberry-pi-armhf.img.xz",
+    "path": "ARM/Kali/raspberry-pi-armhf"
   },
   {
     "id": "kali-raspberry-pi-zero-2-w-armhf",
     "kind": "sums",
     "url": "https://kali.download/arm-images/current/",
     "sums": "SHA256SUMS",
-    "pattern": "kali-linux-[0-9.]+-raspberry-pi-zero-2-w-armhf.img.xz"
+    "pattern": "kali-linux-[0-9.]+-raspberry-pi-zero-2-w-armhf.img.xz",
+    "path": "ARM/Kali/raspberry-pi-zero-2-w-armhf"
   },
   {
     "id": "gparted-iso",
     "kind": "publisher-sums",
     "url": "https://gparted.org/gparted-live/stable/CHECKSUMS.TXT",
     "download_base": "https://downloads.sourceforge.net/project/gparted/gparted-live-stable/{version}/",
-    "pattern": "gparted-live-(?P<version>[0-9.]+-[0-9]+)-amd64\\.iso"
+    "pattern": "gparted-live-(?P<version>[0-9.]+-[0-9]+)-amd64\\.iso",
+    "path": "Recovery/GParted/amd64"
   },
   {
     "id": "clonezilla-iso",
     "kind": "publisher-sums",
     "url": "https://clonezilla.org/downloads/stable/checksums.php",
     "download_base": "https://downloads.sourceforge.net/project/clonezilla/clonezilla_live_stable/{version}/",
-    "pattern": "clonezilla-live-(?P<version>[0-9.]+-[0-9]+)-amd64\\.iso"
+    "pattern": "clonezilla-live-(?P<version>[0-9.]+-[0-9]+)-amd64\\.iso",
+    "path": "Recovery/Clonezilla/amd64-iso"
   },
   {
     "id": "clonezilla-zip",
     "kind": "publisher-sums",
     "url": "https://clonezilla.org/downloads/stable/checksums.php",
     "download_base": "https://downloads.sourceforge.net/project/clonezilla/clonezilla_live_stable/{version}/",
-    "pattern": "clonezilla-live-(?P<version>[0-9.]+-[0-9]+)-amd64\\.zip"
+    "pattern": "clonezilla-live-(?P<version>[0-9.]+-[0-9]+)-amd64\\.zip",
+    "path": "Recovery/Clonezilla/amd64-zip"
   },
   {
     "id": "armbian-uefi-arm64-ubuntu-gnome",
     "kind": "directory",
     "url": "https://dl.armbian.com/uefi-arm64/archive/",
     "pattern": "Armbian_[0-9.]+_Uefi-arm64_(?:noble|resolute)_current_[0-9.]+_gnome_desktop.img.xz",
-    "checksum_suffix": ".sha"
+    "checksum_suffix": ".sha",
+    "path": "ARM/Armbian/UEFI-arm64/Ubuntu-GNOME"
   },
   {
     "id": "armbian-uefi-arm64-debian-minimal",
     "kind": "directory",
     "url": "https://dl.armbian.com/uefi-arm64/archive/",
     "pattern": "Armbian_[0-9.]+_Uefi-arm64_(?:bookworm|trixie)_current_[0-9.]+_minimal.img.xz",
-    "checksum_suffix": ".sha"
+    "checksum_suffix": ".sha",
+    "path": "ARM/Armbian/UEFI-arm64/Debian-minimal"
   }
 ]

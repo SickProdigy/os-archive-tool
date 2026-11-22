@@ -32,37 +32,48 @@ services:
 
 After changing the catalog or Python code, run `docker compose up -d --build updater`. After changing only `.env` or Compose configuration, run `docker compose up -d updater`.
 
-## Layout and retention
+## Layout, formats and retention
 
 ```text
 Operating-Systems/
-  Current/
-    debian-amd64-netinst/
+  Installers/
+    Linux/Debian/amd64-netinst/
       debian-<version>-amd64-netinst.iso
       latest.json
-    kali-raspberry-pi-arm64/
-      kali-linux-<version>-raspberry-pi-arm64.img.xz
-      latest.json
-    ...
+    BSD/FreeBSD/amd64-disc1/
+    Windows/Windows11/
+    Other/ZealOS/
+  ARM/                       OS, then architecture/device/edition
+    RaspberryPiOS/arm64-lite/
+    Kali/raspberry-pi-arm64/
+    RetroPie/rpi4_400/
+  Recovery/                  Clonezilla, GParted, Hiren's, SystemRescue, etc.
+  Tools/                     Ventoy, netboot.xyz, MemTest86, installer utilities
+  Virtual-Machines/          Linux, BSD, Windows and macOS VM bundles
+  Legacy/                    Older versions and historical media, same categories
+  .organization/             Local move journal and before/verification inventories
   update-report.json
   .os-archive-month
   .os-archive.lock
-  Arm/                       existing collection preserved
-  Linux/
-  Temple-OS/
-  Unix/
-  Ventoy2Disk/
-  Windows/
-  ...                        existing root files preserved
 ```
 
-New downloads use consistent product/architecture folders under `Current`. Versioned filenames are retained when a new release arrives. `latest.json` identifies the latest successfully verified image and its publisher URL/hash. Products with a fixed filename (such as netboot.xyz and Hiren's) replace that managed file only after the new download passes verification. There is no automatic pruning: allow room for retained releases and periodically review storage usage.
+Every catalog entry has an explicit `path`. New downloads go directly to its product/edition/device folder; the original `Current/<id>` layout has been migrated. The newest **locally held** copy per variant is kept outside Legacy; that alone does not establish that it is the newest upstream release. Special boards, architectures, installer types and editions stay distinct. Historical Windows/macOS media, CentOS 7 and TempleOS collections are grouped under Legacy. VM bundles, multipart archives and extracted tools retain their internal directory structure.
 
-No existing files are renamed, moved, deleted, extracted or executed. Historical Windows/macOS/TempleOS images and VM archives stay in their original locations. An eventual `Legacy` folder could consolidate these, but migration is intentionally separate from updating so old filenames, Ventoy references and VM paths keep working.
+Keep the publisher's original file format: ISOs stay raw for mounting, flashing or Ventoy; compressed `.img.xz`, `.img.gz` and `.img.bz2` images stay compressed; ZIP/7z distributions remain archives. Existing extracted tools and VM files remain extracted. The tool never extracts, recompresses or executes downloaded media.
 
-Downloads stream to a `.part` file in the destination directory, verify length when supplied and verify the publisher digest before atomic replacement. Failed downloads discard the partial file and preserve the previous image. Interrupted transfers restart from zero; there is no resume. A kernel lock prevents overlapping writers and releases automatically after a crash. The lock file itself remains present; do not delete it while a writer is running.
+A verified update keeps one release in the target's folder and moves the previous media to `Legacy/<same path>`. Failed downloads leave the current image in place. `latest.json` identifies the latest successfully verified media and publisher hash/URL. Fixed-name updates also preserve the previous bytes; collisions in Legacy use a SHA256 subfolder, and duplicate copies receive a unique suffix rather than being overwritten or deleted. No automatic pruning is performed: Legacy continues to consume disk space.
+
+Downloads stream to a `.part` file in the destination directory, verify length when supplied and verify the publisher digest before publication. Failed downloads discard the partial file. Interrupted transfers restart from zero; there is no resume. A kernel lock prevents overlapping writers and releases automatically after a crash. The lock file remains present; do not delete it while a writer is running.
 
 Checksums are retrieved over HTTPS. This detects corruption against the publisher's metadata; **PGP signatures are not verified** and the tool does not claim independent signing-key authentication. Missing hashes, ambiguous assets and changed metadata produce errors instead of unverified downloads. Publisher mirror redirects must finish on HTTPS.
+
+### Organization migration
+
+The original shared collection was reorganized with `python organize.py --apply`. The migration validates every resolved source/destination stays inside the archive, refuses existing destination collisions before moving anything, and uses same-filesystem renames. It records a move plan, before inventory, completed move journal and verification result in `.organization`. Post-move checks compare each original file's size and modification time at its new path, plus the total file count; they do not rehash every large image. These local inventories are excluded from the source repository.
+
+On a copy still using the old layout, stop any writer first and preview with `python organize.py`. Use `--apply` only after reviewing the plan; unknown files and collisions stop the migration. Running the preview on the already migrated archive returns an empty plan. If interrupted, inspect the saved plan and completed-move journal before resuming; do not blindly rerun a partial migration or overwrite destinations. Each logged move can be reversed by renaming its destination back to its source after verifying the original path is absent.
+
+The moved Ventoy bundle contains sample USB-root paths in its plugin configuration. Those do not reference the old archive paths and were retained. Any external shortcuts or references outside this archive must use the new paths; `latest.json` and the catalog identify the current destinations.
 
 ## Commands
 

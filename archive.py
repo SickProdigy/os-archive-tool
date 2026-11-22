@@ -210,19 +210,48 @@ def atomic_json(path, data):
     temp.replace(path)
 
 
+def target_folder(root, item):
+    return safe_child(root, item.get('path', 'Current/' + item['id']))
+
+
+def retain_old(root, item, path):
+    """Preserve superseded bytes, including fixed filenames, without overwriting history."""
+    relative = path.parent.relative_to(root.resolve())
+    folder = safe_child(root, Path('Legacy') / relative)
+    folder.mkdir(parents=True, exist_ok=True)
+    dest = safe_child(folder, path.name)
+    if dest.exists():
+        folder = safe_child(folder, digest_file(path, 'sha256')[:16])
+        folder.mkdir(parents=True, exist_ok=True)
+        dest = safe_child(folder, path.name)
+    if dest.exists():
+        # Preserve duplicate copies too; never silently discard a user's file.
+        dest = dest.with_name(dest.name + '.' + str(time.time_ns()))
+    path.rename(dest)
+
+
+def retire_superseded(root, item, keep):
+    folder = target_folder(root, item)
+    for path in folder.iterdir():
+        if path.is_file() and path.name != keep and path.suffix.lower() in {'.iso', '.img', '.xz', '.gz', '.bz2', '.zip', '.7z'}:
+            retain_old(root, item, path)
+
+
 def sync_item(root, item, resolved):
+    root = root.resolve()
     url, name, algorithm, expected = resolved
     if not re.fullmatch(r'[a-fA-F0-9]{' + str(hashlib.new(algorithm).digest_size * 2) + '}', expected):
         raise ValueError('Invalid publisher digest')
     if Path(name).name != name or '\\' in name:
         raise ValueError('Invalid publisher filename')
-    folder = safe_child(root, 'Current/' + item['id'])
+    folder = target_folder(root, item)
     folder.mkdir(parents=True, exist_ok=True)
     dest = safe_child(folder, name)
     metadata = {'file': name, 'url': url, algorithm: expected,
                 'checked_at': dt.datetime.now(dt.timezone.utc).isoformat()}
     if dest.exists() and digest_file(dest, algorithm) == expected:
         atomic_json(folder / 'latest.json', metadata)
+        retire_superseded(root, item, name)
         return 'verified existing'
     part = dest.with_name(dest.name + '.part')
     with request(url) as response:
@@ -239,10 +268,13 @@ def sync_item(root, item, resolved):
                     total += len(chunk)
             if (size and total != size) or digest.hexdigest() != expected:
                 raise ValueError('Download length or checksum mismatch')
+            if dest.exists():
+                retain_old(root, item, dest)
             part.replace(dest)
         finally:
             part.unlink(missing_ok=True)
     atomic_json(folder / 'latest.json', metadata)
+    retire_superseded(root, item, name)
     return 'downloaded and verified'
 
 
@@ -272,6 +304,8 @@ def run(args):
     rows = []
     for item in selected:
         row = {'id': item['id']}
+        if item.get('path'):
+            row['path'] = item['path']
         try:
             if item['kind'] == 'manual':
                 row.update(status='manual', reason=item['reason'], url=item['url'])
