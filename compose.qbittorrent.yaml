@@ -1,0 +1,20 @@
+# Optional existing-qBittorrent integration. Enable through COMPOSE_FILE in .env.
+services:
+  updater:
+    environment:
+      QBITTORRENT_URL: ${QBITTORRENT_URL:-http://qbittorrent:8089}
+      QBITTORRENT_CATEGORY: ${QBITTORRENT_CATEGORY:-os-archive}
+      QBITTORRENT_SAVE_PATH: ${QBITTORRENT_SAVE_PATH:-/downloads/qbit/os-archive}
+      QBITTORRENT_STAGING_ROOT: /torrent-staging
+      QBITTORRENT_USERNAME: ${QBITTORRENT_USERNAME:-}
+      QBITTORRENT_PASSWORD: ${QBITTORRENT_PASSWORD:-}
+    volumes:
+      - "${OS_ARCHIVE_TORRENT_DIR:?Set the daemon-host OS archive torrent staging directory}:/torrent-staging:ro"
+    networks:
+      - default
+      - homelab
+
+networks:
+  homelab:
+    external: true
+    name: homelab

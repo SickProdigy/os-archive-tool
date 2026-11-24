@@ -69,6 +69,17 @@ class OrganizationTests(unittest.TestCase):
             self.assertEqual((root / moves[0]['destination']).read_bytes(), b'older')
             self.assertFalse((root / 'Legacy').exists())
 
+    def test_tails_iso_media_and_ubuntu_editions_have_consistent_destinations(self):
+        for filename, expected in [
+            ('tails-amd64-5.9-for-vm.iso', 'Installers/Linux/Tails'),
+            ('tails-amd64-5.20.iso', 'Installers/Linux/Tails'),
+            ('ubuntu-16.04.7-server-amd64.iso', 'Installers/Linux/Ubuntu/amd64-server'),
+            ('ubuntu-16.04.6-server-i386.iso', 'Installers/Linux/Ubuntu/i386-server'),
+            ('ubuntu-16.04.6-desktop-i386.iso', 'Installers/Linux/Ubuntu/i386-desktop'),
+            ('ubuntu-26.04.1-live-server-amd64.iso', 'Installers/Linux/Ubuntu/amd64-server')]:
+            with self.subTest(filename=filename):
+                self.assertEqual(organize.classify(Path(filename), []), expected)
+
 
 if __name__ == '__main__':
     unittest.main()

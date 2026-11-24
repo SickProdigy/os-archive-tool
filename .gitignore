@@ -4,3 +4,4 @@ __pycache__/
 test-output/
 check-results.jsonl
 organization-preview.json
+/inventory.jsonl

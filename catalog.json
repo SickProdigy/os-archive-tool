@@ -1,21 +1,242 @@
 [
   {
+    "id": "medicat",
+    "kind": "medicat",
+    "url": "https://raw.githubusercontent.com/mon5termatt/medicat_installer/main/src/downloads.h",
+    "path": "Tools/MediCat",
+    "checksum_url": "https://raw.githubusercontent.com/mon5termatt/medicat_installer/0a028004f61cb7ba8a35fa80a45fdec6df89ffdc/Medicat_Installer.sh",
+    "cadence": "weekly"
+  },
+  {
+    "id": "super-grub2-multiarch",
+    "kind": "publisher-image",
+    "url": "https://www.supergrubdisk.org/category/download/supergrub2diskdownload/super-grub2-disk-stable/",
+    "mirror_base": "https://sourceforge.net/projects/supergrub2/files/",
+    "download_base": "https://downloads.sourceforge.net/project/supergrub2/",
+    "sourceforge_links": true,
+    "pattern": "(?P<version>[0-9.]+s[0-9]+)/super_grub2_disk_(?P=version)/supergrub2-classic-(?P=version)-multiarch-CD\\.iso",
+    "version_group": "version",
+    "checksum_source": "page",
+    "checksum_name_format": "{parent}/{name}",
+    "path": "Tools/SuperGrub2Disk/multiarch-ISO",
+    "cadence": "weekly",
+    "family_description": "Boot installed systems when their normal bootloader fails; multiarch classic ISO"
+  },
+  {
+    "id": "rescatux",
+    "kind": "publisher-image",
+    "url": "https://www.supergrubdisk.org/category/download/rescatuxdownload/rescatux-stable/",
+    "mirror_base": "https://sourceforge.net/projects/rescatux/files/",
+    "download_base": "https://downloads.sourceforge.net/project/rescatux/",
+    "sourceforge_links": true,
+    "pattern": "rescatux-(?P<version>[0-9.]+)/rescatux-(?P=version)\\.iso",
+    "version_group": "version",
+    "checksum_source": "page",
+    "path": "Tools/Rescatux/ISO",
+    "cadence": "weekly",
+    "family_description": "Guided Linux/Windows recovery environment with boot-repair utilities"
+  },
+  {
+    "id": "grml-full-amd64",
+    "kind": "grml",
+    "url": "https://grml.org/download/",
+    "path": "Tools/Grml/full-amd64",
+    "cadence": "weekly",
+    "family_description": "Command-line rescue toolkit for system, filesystem, RAID/LVM and network administration"
+  },
+  {
+    "id": "edrdos-boot-image",
+    "kind": "github",
+    "repo": "SvarDOS/edrdos",
+    "pattern": "edrdos_[0-9]+_image\\.zip",
+    "path": "Installers/DOS/EDR-DOS/Boot-Floppy",
+    "family_description": "Enhanced DR-DOS bootable floppy image; not FreeDOS or the complete SvarDOS distribution"
+  },
+  {
+    "id": "reactos-i386",
+    "kind": "github",
+    "repo": "reactos/reactos",
+    "pattern": "ReactOS-[0-9.]+-i386\\.zip",
+    "path": "Installers/Other/ReactOS/i386",
+    "maturity": "alpha",
+    "family_description": "Independent Windows NT-compatible OS; official alpha release, not a Linux distribution"
+  },
+  {
+    "id": "haiku-x86_64",
+    "kind": "publisher-image",
+    "url": "https://www.haiku-os.org/get-haiku/",
+    "mirror_base": "https://mirrors.rit.edu/haiku/",
+    "pattern": "(r1beta[0-9]+)/haiku-\\1-x86_64-anyboot\\.iso",
+    "checksum_source": "page",
+    "path": "Installers/Other/Haiku/x86_64",
+    "maturity": "beta",
+    "family_description": "BeOS-inspired independent OS; advertised official beta milestone, not nightly builds"
+  },
+  {
+    "id": "openindiana-gui",
+    "kind": "publisher-image",
+    "url": "https://www.openindiana.org/downloads/",
+    "mirror_base": "https://dlc.openindiana.org/isos/",
+    "download_base": "https://mirror.math.princeton.edu/pub/openindiana-iso/",
+    "pattern": "hipster/[0-9]+/OI-hipster-gui-[0-9]+\\.iso",
+    "checksum_suffix": ".sha256sum",
+    "path": "Installers/Other/OpenIndiana/GUI-x86_64",
+    "family_description": "illumos/OpenSolaris-derived OS; publisher-advertised Hipster GUI installer, not Linux"
+  },
+  {
+    "id": "memtest86plus-i586",
+    "kind": "memtest86plus",
+    "url": "https://www.memtest.org/",
+    "filename": "mt86plus_{version}_i586.iso.zip",
+    "path": "Tools/Memtest86Plus/i586",
+    "cadence": "weekly"
+  },
+  {
+    "id": "memtest86plus-x86_64",
+    "kind": "memtest86plus",
+    "url": "https://www.memtest.org/",
+    "filename": "mt86plus_{version}_x86_64.grub.iso.zip",
+    "path": "Tools/Memtest86Plus/x86_64-GRUB",
+    "cadence": "weekly"
+  },
+  {
+    "id": "medicat-installer",
+    "kind": "github",
+    "repo": "mon5termatt/medicat_installer",
+    "pattern": "MedicatInstaller\\.exe",
+    "path": "Tools/MediCat/Installer",
+    "cadence": "weekly"
+  },
+  {
+    "id": "freedos",
+    "kind": "freedos",
+    "url": "https://www.freedos.org/download/",
+    "path": "Installers/DOS/FreeDOS/LiveCD",
+    "edition": "LiveCD",
+    "sums_url": "https://www.freedos.org/download/verify.txt"
+  },
+  {
+    "id": "freedos-fullusb",
+    "kind": "freedos",
+    "url": "https://www.freedos.org/download/",
+    "path": "Installers/DOS/FreeDOS/FullUSB",
+    "edition": "FullUSB",
+    "sums_url": "https://www.freedos.org/download/verify.txt"
+  },
+  {
+    "id": "freedos-liteusb",
+    "kind": "freedos",
+    "url": "https://www.freedos.org/download/",
+    "path": "Installers/DOS/FreeDOS/LiteUSB",
+    "edition": "LiteUSB",
+    "sums_url": "https://www.freedos.org/download/verify.txt"
+  },
+  {
+    "id": "freedos-legacycd",
+    "kind": "freedos",
+    "url": "https://www.freedos.org/download/",
+    "path": "Installers/DOS/FreeDOS/LegacyCD",
+    "edition": "LegacyCD",
+    "sums_url": "https://www.freedos.org/download/verify.txt"
+  },
+  {
+    "id": "freedos-floppyedition",
+    "kind": "freedos",
+    "url": "https://www.freedos.org/download/",
+    "path": "Installers/DOS/FreeDOS/FloppyEdition",
+    "edition": "FloppyEdition",
+    "sums_url": "https://www.freedos.org/download/verify.txt"
+  },
+  {
+    "id": "freedos-bonuscd",
+    "kind": "freedos",
+    "url": "https://www.freedos.org/download/",
+    "path": "Installers/DOS/FreeDOS/BonusCD",
+    "edition": "BonusCD",
+    "sums_url": "https://www.freedos.org/download/verify.txt"
+  },
+  {
+    "id": "openbsd-amd64-iso",
+    "kind": "openbsd",
+    "url": "https://www.openbsd.org/",
+    "architecture": "amd64",
+    "format": "iso",
+    "path": "Installers/BSD/OpenBSD/amd64-iso"
+  },
+  {
+    "id": "openbsd-amd64-usb",
+    "kind": "openbsd",
+    "url": "https://www.openbsd.org/",
+    "architecture": "amd64",
+    "format": "img",
+    "path": "Installers/BSD/OpenBSD/amd64-usb"
+  },
+  {
+    "id": "openbsd-i386-usb",
+    "kind": "openbsd",
+    "url": "https://www.openbsd.org/",
+    "architecture": "i386",
+    "format": "img",
+    "path": "Installers/BSD/OpenBSD/i386-usb"
+  },
+  {
+    "id": "netbsd-amd64-iso",
+    "kind": "netbsd",
+    "url": "https://www.netbsd.org/releases/formal.html",
+    "architecture": "amd64",
+    "image_suffix": ".iso",
+    "path": "Installers/BSD/NetBSD/amd64-iso"
+  },
+  {
+    "id": "netbsd-amd64-usb",
+    "kind": "netbsd",
+    "url": "https://www.netbsd.org/releases/formal.html",
+    "architecture": "amd64",
+    "image_suffix": "-install.img.gz",
+    "path": "Installers/BSD/NetBSD/amd64-usb"
+  },
+  {
+    "id": "netbsd-i386-usb",
+    "kind": "netbsd",
+    "url": "https://www.netbsd.org/releases/formal.html",
+    "architecture": "i386",
+    "image_suffix": "-install.img.gz",
+    "path": "Installers/BSD/NetBSD/i386-usb"
+  },
+  {
+    "id": "freebsd-amd64-usb",
+    "kind": "freebsd",
+    "url": "https://download.freebsd.org/releases/amd64/amd64/ISO-IMAGES/",
+    "pattern": "FreeBSD-[0-9.]+-RELEASE-amd64-memstick\\.img\\.xz",
+    "path": "Installers/BSD/FreeBSD/amd64-memstick"
+  },
+  {
+    "id": "rescuezilla-amd64",
+    "kind": "github",
+    "repo": "rescuezilla/rescuezilla",
+    "pattern": "rescuezilla-[0-9.]+-64bit\\.resolute\\.iso",
+    "path": "Tools/Rescuezilla/amd64",
+    "cadence": "weekly"
+  },
+  {
     "id": "debian-amd64-netinst",
-    "kind": "sums",
+    "kind": "debian",
     "url": "https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/",
     "pattern": "debian-[0-9.]+-amd64-netinst.iso",
     "sums": "SHA512SUMS",
     "algorithm": "sha512",
-    "path": "Installers/Linux/Debian/amd64-netinst"
+    "path": "Installers/Linux/Debian/amd64-netinst",
+    "release_series": "13"
   },
   {
     "id": "debian-amd64-dvd",
-    "kind": "sums",
+    "kind": "debian",
     "url": "https://cdimage.debian.org/debian-cd/current/amd64/iso-dvd/",
     "pattern": "debian-[0-9.]+-amd64-DVD-1.iso",
     "sums": "SHA512SUMS",
     "algorithm": "sha512",
-    "path": "Installers/Linux/Debian/amd64-dvd"
+    "path": "Installers/Linux/Debian/amd64-dvd",
+    "release_series": "13"
   },
   {
     "id": "ubuntu-lts-amd64-desktop",
@@ -130,21 +351,24 @@
     "kind": "github",
     "repo": "ventoy/Ventoy",
     "pattern": "ventoy-[0-9.]+-windows.zip",
-    "path": "Tools/Ventoy/Windows"
+    "path": "Tools/Ventoy/Windows",
+    "cadence": "weekly"
   },
   {
     "id": "netboot-iso",
     "kind": "github",
     "repo": "netbootxyz/netboot.xyz",
     "pattern": "netboot.xyz.iso",
-    "path": "Tools/netboot.xyz/ISO"
+    "path": "Tools/netboot.xyz/ISO",
+    "cadence": "weekly"
   },
   {
     "id": "netboot-usb",
     "kind": "github",
     "repo": "netbootxyz/netboot.xyz",
     "pattern": "netboot.xyz.img",
-    "path": "Tools/netboot.xyz/USB"
+    "path": "Tools/netboot.xyz/USB",
+    "cadence": "weekly"
   },
   {
     "id": "zealos-bios",
@@ -253,7 +477,7 @@
     "id": "tails",
     "kind": "tails",
     "url": "https://tails.net/install/v2/Tails/amd64/stable/latest.json",
-    "path": "Installers/Linux/Tails/amd64-iso"
+    "path": "Installers/Linux/Tails"
   },
   {
     "id": "slax",
@@ -297,7 +521,8 @@
     "folder": "sysresccd-x86",
     "filename": "systemrescue-{version}-amd64.iso",
     "checksum_suffix": ".sha256",
-    "path": "Tools/SystemRescue/amd64"
+    "path": "Tools/SystemRescue/amd64",
+    "cadence": "weekly"
   },
   {
     "id": "proxmox",
@@ -341,14 +566,8 @@
     "id": "hirens",
     "kind": "hirens",
     "url": "https://www.hirensbootcd.org/download/",
-    "path": "Tools/HirensBootCD/amd64"
-  },
-  {
-    "id": "medicat",
-    "kind": "manual",
-    "url": "https://medicatusb.com/",
-    "reason": "Large multi-part/download workflow; retain existing archive.",
-    "path": "Tools/MediCat"
+    "path": "Tools/HirensBootCD/amd64",
+    "cadence": "weekly"
   },
   {
     "id": "memtest86",
@@ -356,13 +575,6 @@
     "url": "https://www.memtest86.com/download.htm",
     "reason": "PassMark media format changed; ISO and USB packages are not interchangeable.",
     "path": "Tools/MemTest86"
-  },
-  {
-    "id": "freedos",
-    "kind": "manual",
-    "url": "https://www.freedos.org/download/",
-    "reason": "LiveCD edition; needs official checksum discovery.",
-    "path": "Installers/DOS/FreeDOS"
   },
   {
     "id": "windows",
@@ -417,7 +629,7 @@
   },
   {
     "id": "kali-installer-everything-amd64",
-    "kind": "sums",
+    "kind": "kali-torrent",
     "url": "https://cdimage.kali.org/current/",
     "sums": "SHA256SUMS",
     "pattern": "kali-linux-[0-9.]+-installer-everything-amd64\\.iso",
@@ -461,7 +673,8 @@
     "url": "https://gparted.org/gparted-live/stable/CHECKSUMS.TXT",
     "download_base": "https://downloads.sourceforge.net/project/gparted/gparted-live-stable/{version}/",
     "pattern": "gparted-live-(?P<version>[0-9.]+-[0-9]+)-amd64\\.iso",
-    "path": "Tools/GParted/amd64"
+    "path": "Tools/GParted/amd64",
+    "cadence": "weekly"
   },
   {
     "id": "clonezilla-iso",
@@ -469,7 +682,8 @@
     "url": "https://clonezilla.org/downloads/stable/checksums.php",
     "download_base": "https://downloads.sourceforge.net/project/clonezilla/clonezilla_live_stable/{version}/",
     "pattern": "clonezilla-live-(?P<version>[0-9.]+-[0-9]+)-amd64\\.iso",
-    "path": "Tools/Clonezilla/amd64-iso"
+    "path": "Tools/Clonezilla/amd64-iso",
+    "cadence": "weekly"
   },
   {
     "id": "clonezilla-zip",
@@ -477,7 +691,8 @@
     "url": "https://clonezilla.org/downloads/stable/checksums.php",
     "download_base": "https://downloads.sourceforge.net/project/clonezilla/clonezilla_live_stable/{version}/",
     "pattern": "clonezilla-live-(?P<version>[0-9.]+-[0-9]+)-amd64\\.zip",
-    "path": "Tools/Clonezilla/amd64-zip"
+    "path": "Tools/Clonezilla/amd64-zip",
+    "cadence": "weekly"
   },
   {
     "id": "armbian-uefi-arm64-ubuntu-gnome",
@@ -494,5 +709,174 @@
     "pattern": "Armbian_[0-9.]+_Uefi-arm64_(?:bookworm|trixie)_current_[0-9.]+_minimal.img.xz",
     "checksum_suffix": ".sha",
     "path": "ARM/Armbian/UEFI-arm64/Debian-minimal"
+  },
+  {
+    "id": "opensuse-leap-x86_64-net",
+    "kind": "opensuse-leap",
+    "url": "https://get.opensuse.org/leap/",
+    "checksum_suffix": ".sha512",
+    "algorithm": "sha512",
+    "path": "Installers/Linux/openSUSE/Leap-x86_64-net"
+  },
+  {
+    "id": "opensuse-tumbleweed-x86_64-net",
+    "kind": "directory",
+    "url": "https://download.opensuse.org/tumbleweed/iso/",
+    "pattern": "openSUSE-Tumbleweed-NET-x86_64-Snapshot[0-9]+-Media\\.iso",
+    "path": "Installers/Linux/openSUSE/Tumbleweed-x86_64-net"
+  },
+  {
+    "id": "rocky-x86_64-minimal",
+    "kind": "versioned",
+    "url": "https://dl.rockylinux.org/pub/rocky/",
+    "subdirectory": "isos/x86_64/",
+    "pattern": "Rocky-[0-9.]+-x86_64-minimal\\.iso",
+    "sums": "CHECKSUM",
+    "path": "Installers/Linux/RockyLinux/x86_64-minimal"
+  },
+  {
+    "id": "almalinux-x86_64-minimal",
+    "kind": "versioned",
+    "url": "https://repo.almalinux.org/almalinux/",
+    "subdirectory": "isos/x86_64/",
+    "pattern": "AlmaLinux-[0-9.]+-x86_64-minimal\\.iso",
+    "sums": "CHECKSUM",
+    "path": "Installers/Linux/AlmaLinux/x86_64-minimal"
+  },
+  {
+    "id": "nixos-x86_64-minimal",
+    "kind": "nixos",
+    "url": "https://nixos.org/download/",
+    "path": "Installers/Linux/NixOS/x86_64-minimal"
+  },
+  {
+    "id": "debian-12-amd64-netinst",
+    "kind": "debian",
+    "url": "https://cdimage.debian.org/debian-cd/current/amd64/iso-cd/",
+    "pattern": "debian-[0-9.]+-amd64-netinst.iso",
+    "sums": "SHA512SUMS",
+    "algorithm": "sha512",
+    "path": "Installers/Linux/Debian/amd64-netinst",
+    "release_series": "12",
+    "metadata_file": "latest-12.json"
+  },
+  {
+    "id": "debian-12-amd64-dvd",
+    "kind": "debian",
+    "url": "https://cdimage.debian.org/debian-cd/current/amd64/iso-dvd/",
+    "pattern": "debian-[0-9.]+-amd64-DVD-1.iso",
+    "sums": "SHA512SUMS",
+    "algorithm": "sha512",
+    "path": "Installers/Linux/Debian/amd64-dvd",
+    "release_series": "12",
+    "metadata_file": "latest-12.json"
+  },
+  {
+    "id": "ubuntu-previous-lts-amd64-desktop",
+    "kind": "ubuntu",
+    "url": "https://releases.ubuntu.com/",
+    "pattern": "ubuntu-[0-9.]+-desktop-amd64.iso",
+    "sums": "SHA256SUMS",
+    "path": "Installers/Linux/Ubuntu/amd64-desktop",
+    "lts_offset": 1,
+    "metadata_file": "latest-previous-lts.json"
+  },
+  {
+    "id": "ubuntu-previous-lts-amd64-live-server",
+    "kind": "ubuntu",
+    "url": "https://releases.ubuntu.com/",
+    "pattern": "ubuntu-[0-9.]+-live-server-amd64.iso",
+    "sums": "SHA256SUMS",
+    "path": "Installers/Linux/Ubuntu/amd64-server",
+    "lts_offset": 1,
+    "metadata_file": "latest-previous-lts.json"
+  },
+  {
+    "id": "fedora-server-x86_64-dvd",
+    "kind": "fedora",
+    "url": "https://fedoraproject.org/releases.json",
+    "subvariant": "Server",
+    "pattern": "Fedora-Server-dvd-x86_64-[0-9]+-[0-9.]+\\.iso",
+    "path": "Installers/Linux/Fedora/Server-x86_64-dvd"
+  },
+  {
+    "id": "fedora-kde-x86_64",
+    "kind": "fedora",
+    "url": "https://fedoraproject.org/releases.json",
+    "subvariant": "KDE",
+    "pattern": "Fedora-KDE-Desktop-Live-[0-9]+-[0-9.]+\\.x86_64\\.iso",
+    "path": "Installers/Linux/Fedora/KDE-x86_64"
+  },
+  {
+    "id": "linuxmint-xfce-amd64",
+    "kind": "versioned",
+    "url": "https://mirrors.gigenet.com/linuxmint/iso/stable/",
+    "pattern": "linuxmint-[0-9.]+-xfce-64bit\\.iso",
+    "sums": "sha256sum.txt",
+    "path": "Installers/Linux/LinuxMint/Xfce-amd64"
+  },
+  {
+    "id": "pop-os-generic-amd64",
+    "kind": "pop-os",
+    "url": "https://system76.com/download-pop/",
+    "channel": "generic",
+    "path": "Installers/Linux/Pop_OS/generic-amd64"
+  },
+  {
+    "id": "pop-os-nvidia-amd64",
+    "kind": "pop-os",
+    "url": "https://system76.com/download-pop/",
+    "channel": "nvidia",
+    "path": "Installers/Linux/Pop_OS/NVIDIA-amd64"
+  },
+  {
+    "id": "endeavouros-x86_64",
+    "kind": "publisher-mirror",
+    "url": "https://endeavouros.com/download/",
+    "mirror_base": "https://mirrors.gigenet.com/endeavouros/iso/",
+    "pattern": "EndeavourOS_[A-Za-z0-9_-]+-[0-9]{4}\\.[0-9]{2}\\.[0-9]{2}\\.iso",
+    "algorithm": "sha512",
+    "checksum_suffix": ".sha512sum",
+    "path": "Installers/Linux/EndeavourOS/x86_64"
+  },
+  {
+    "id": "mxlinux-xfce-x64",
+    "kind": "sourceforge",
+    "project": "mx-linux",
+    "folder": "Final/Xfce",
+    "flat": true,
+    "url": "https://sourceforge.net/projects/mx-linux/files/Final/Xfce/",
+    "pattern": "MX-[0-9.]+_Xfce_x64\\.iso",
+    "checksum_suffix": ".sha256",
+    "path": "Installers/Linux/MX-Linux/Xfce-x64"
+  },
+  {
+    "id": "zorin-core-amd64",
+    "kind": "zorin",
+    "url": "https://zorin.com/os/download/",
+    "sums_url": "https://help.zorin.com/docs/getting-started/check-the-integrity-of-your-copy-of-zorin-os/",
+    "path": "Installers/Linux/ZorinOS/Core-amd64",
+    "mirror_base": "https://mirror.umd.edu/zorin/"
+  },
+  {
+    "id": "dragonflybsd",
+    "kind": "manual",
+    "url": "https://www.dragonflybsd.org/download/",
+    "reason": "Publisher image index provides MD5 only; SHA256/SHA512 metadata is required before enabling automatic ISO/USB downloads.",
+    "path": "Installers/BSD/DragonFlyBSD"
+  },
+  {
+    "id": "svardos",
+    "kind": "manual",
+    "url": "https://svardos.org/",
+    "reason": "Needs a reachable official HTTPS release source and SHA256/SHA512 checksums; do not substitute unverified DOS images.",
+    "path": "Installers/DOS/SvarDOS"
+  },
+  {
+    "id": "dr-dos-9",
+    "kind": "manual",
+    "url": "https://www.dr-dos.com/download.html",
+    "path": "Installers/DOS/DR-DOS-9",
+    "reason": "Modern DR DOS 9 clean-room project publishes boot images, but no SHA256/SHA512 release feed was found. Do not substitute classic commercial DR-DOS media or claim this is FreeDOS."
   }
 ]

@@ -3,3 +3,7 @@
 __pycache__
 tests
 *.md
+test-output/
+check-results.jsonl
+organization-preview.json
+inventory.jsonl
