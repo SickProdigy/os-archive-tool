@@ -1,6 +1,7 @@
 # Optional existing-qBittorrent integration. Enable through COMPOSE_FILE in .env.
 services:
   updater:
+    restart: always
     environment:
       QBITTORRENT_URL: ${QBITTORRENT_URL:-http://qbittorrent:8089}
       QBITTORRENT_CATEGORY: ${QBITTORRENT_CATEGORY:-os-archive}

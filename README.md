@@ -1,5 +1,7 @@
 # OS Archive Tool
 
+Licensed under the [MIT License](LICENSE). This license covers the tool and its documentation; downloaded operating-system images and third-party tools retain their own licenses.
+
 An installation-media and USB recovery archive updater: monthly OS updates and weekly tool updates for the existing `Operating-Systems` archive. It uses publisher metadata and SHA256/SHA512 checksums, runs on Debian through Docker Compose, and also supports Python 3.11+ on Windows or Linux.
 
 The catalog contains **91 automatic targets and 20 manual entries**. An automatic target is one architecture/edition/device selection, not necessarily a new download on every run. Verified existing files are reused. This updates downloaded media, not installed operating systems, VMs, USB sticks, or Ventoy installations.
