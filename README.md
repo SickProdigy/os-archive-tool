@@ -1,5 +1,7 @@
 # OS Archive Tool
 
+![OS Archive Tool — operating-system logos surrounding an archive server, disc, and recovery USB](screenshots/os-archive-header.png)
+
 Licensed under the [MIT License](LICENSE). This license covers the tool and its documentation; downloaded operating-system images and third-party tools retain their own licenses.
 
 An installation-media and USB recovery archive updater: monthly OS updates and weekly tool updates for the existing `Operating-Systems` archive. It uses publisher metadata and SHA256/SHA512 checksums, runs on Debian through Docker Compose, and also supports Python 3.11+ on Windows or Linux.
