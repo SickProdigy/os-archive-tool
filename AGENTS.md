@@ -1,6 +1,6 @@
 # OS archive tool
 
-Keep the primary checkout on main. The archive is ../../Operating-Systems on the same shared Debian storage. Downloaded OS/media image files and runtime reports belong outside Git. Repository artwork belongs in `screenshots/`; `screenshots/os-archive-header.png` is the README header shared with the portfolio card.
+Keep the primary checkout on main. The archive is ../../Operating-Systems on the same shared Debian storage. Downloaded OS/media image files and runtime reports belong outside Git. Repository artwork belongs in `docs/screenshots/` with manifest metadata; its overview is the README header shared with the portfolio card. The original `screenshots/os-archive-header.png` is retained for existing links.
 
 Use publisher metadata and exact architecture/edition matching. Never silently replace a board image with another board or update legacy Windows/macOS VM archives from third-party repacks. Keep unsupported products explicit in catalog.json.
 

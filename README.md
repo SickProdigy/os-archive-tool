@@ -1,6 +1,6 @@
 # OS Archive Tool
 
-![OS Archive Tool — operating-system logos surrounding an archive server, disc, and recovery USB](screenshots/os-archive-header.png)
+![Operating-system logos around an archive server, optical disc and USB recovery drive, including Windows, Apple, Linux, Debian, Ubuntu, Fedora, Arch, Mint, BSD and Raspberry Pi](docs/screenshots/os-archive-tool-overview.png)
 
 Licensed under the [MIT License](LICENSE). This license covers the tool and its documentation; downloaded operating-system images and third-party tools retain their own licenses.
 

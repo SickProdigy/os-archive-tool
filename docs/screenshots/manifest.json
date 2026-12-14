@@ -1,0 +1,15 @@
+{
+  "screenshots": [
+    {
+      "file": "os-archive-tool-overview.png",
+      "alt": "Operating-system logos around an archive server, optical disc and USB recovery drive, including Windows, Apple, Linux, Debian, Ubuntu, Fedora, Arch, Mint, BSD and Raspberry Pi",
+      "kind": "illustration",
+      "created": "2026-12-13",
+      "primary": true,
+      "public": true,
+      "width": 1536,
+      "height": 1024,
+      "sha256": "0a4b3b174803ac9c1c4ee3c4e34588924d3ee57e6aecd03a473be20d6bf0ca9d"
+    }
+  ]
+}
